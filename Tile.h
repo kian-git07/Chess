@@ -13,10 +13,10 @@ class Tile {
   public:
     explicit Tile(string color, string name, Piece *piece = nullptr);
 
-    string getPiece() const;
+    Piece *getPiece() const;
     string getColor()const;
     string getName() const;
-    void setPiece(const Piece *p );
+    void setPiece(Piece *p );
     void setColor(const string color);
     void setName(const string name);
 };
