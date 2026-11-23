@@ -11,7 +11,7 @@ class Tile {
     string name;
 
   public:
-    explicit Tile(string color, string name, Piece *piece = nullptr);
+    explicit Tile(string color = "", string name = "", Piece *piece = nullptr);
 
     Piece *getPiece() const;
     string getColor()const;
