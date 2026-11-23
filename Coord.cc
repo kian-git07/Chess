@@ -11,12 +11,10 @@ string Coord::invalidCoordMsg(int x, int y)
     return oss.str();
 }
 
-Coord::Coord(string name, int x, int y) : name{name}, x{x}, y{y}
+Coord::Coord(int x, int y) : x{x}, y{y}
 {
     if (x < 0 || y < 0)
         cerr << invalidCoordMsg(x, y);
-    if (name == "")
-        cerr << "Given name was blank" << endl;
 }
 
 int Coord::getX() const { return x; }
