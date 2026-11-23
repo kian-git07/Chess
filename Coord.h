@@ -6,10 +6,12 @@ using namespace std;
 
 class Coord {
     string name; // The letter portion with the coord i.e. E4
-    int indx_x; // The index in the board array
-    int indx_y; // The index in the board array
+    int x; // The index in the board array
+    int y; // The index in the board array
 
+    static string invalidCoordMsg(int x, int y);
     public:
+    Coord(string name = "", int x = -1, int y = -1);
     int getX() const;
     int getY() const;
     void setX(int x);
