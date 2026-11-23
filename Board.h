@@ -6,11 +6,12 @@
 
 class Board {
     // a pointer to the 8x8 board
-    Tile *board[8][8];
+    Tile **board;
+
+    string computeColor(int x, int y);
 
     public:
-    explicit Board();
-    explicit Board();
+    explicit Board(int xsize = 8, int ysize = 8);
     ~Board();
     Board(const Board &other);
     Board(Board &&other);
