@@ -28,8 +28,8 @@ class ComputerPlayer : public Player{
     public:
         ComputerPlayer(string level, string color);
         virtual coord generateMove();
-        Coord genL1(Board &board);
-        Coord genL2(Board &board);
-        Coord genL3(Board &board);
+        MovePrevNxt genL1(Board &board);
+        MovePrevNxt genL2(Board &board);
+        MovePrevNxt genL3(Board &board);
         ~ComputerPlayer();
 }
