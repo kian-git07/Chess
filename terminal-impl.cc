@@ -1,0 +1,83 @@
+#include "terminal.h"
+
+#include <iostream>
+
+#include "board.h"
+
+using namespace std;
+
+void Terminal::display(const Board &board) {
+    board.print();
+}
+
+Coord Terminal::getMove() {
+    string square;
+    if (!(cin >> square)) throw "Cannot read a square from the terminal";
+    return parseSquare(square);
+}
+
+
+// Returns the color name used in game messages.
+static string colorName(const string &color) {
+    if (color == "white" || color == "White") return "White";
+    if (color == "black" || color == "Black") return "Black";
+    throw "Unknown chess color";
+}
+
+// Writes a whole or half-point score without trailing zeros.
+static void writeScore(int halfPoints) {
+    cout << halfPoints / 2;
+    if (halfPoints % 2 != 0) cout << ".5";
+    cout << '\n';
+}
+
+void Terminal::display(const char pieces[8][8]) const {
+    for (int rank = 8; rank > 0; --rank) {
+        cout << rank << ' ';
+
+        for (int file = 0; file < 8; ++file) {
+            char piece = pieces[rank - 1][file];
+            
+            if (piece == ' ' || piece == '\0') {
+                piece = (file + rank) % 2 == 0 ? ' ' : '_';
+            }
+            cout << piece;
+        }
+        cout << '\n';
+    }
+    cout << "\n  abcdefgh\n";
+}
+
+void Terminal::showCheck(const string &player) const {
+    cout << colorName(player) << " is in check.\n";
+}
+
+void Terminal::showCheckmate(const string &winner) {
+    const string name = colorName(winner);
+    awardWin(name);
+    cout << "Checkmate! " << name << " wins!\n";
+}
+
+void Terminal::showStalemate() {
+    ++whiteHalfPoints;
+    ++blackHalfPoints;
+    cout << "Stalemate!\n";
+}
+
+void Terminal::showResignation(const string &resigned) {
+    const string winner = colorName(resigned) == "White" ? "Black" : "White";
+    awardWin(winner);
+    cout << winner << " wins!\n";
+}
+
+void Terminal::showFinalScore() const {
+    cout << "Final Score:\nWhite: ";
+    writeScore(whiteHalfPoints);
+    cout << "Black: ";
+    writeScore(blackHalfPoints);
+}
+
+void Terminal::awardWin(const string &winner) {
+    if (winner == "White") whiteHalfPoints += 2;
+    else blackHalfPoints += 2;
+}
