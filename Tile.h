@@ -6,9 +6,9 @@
 using namespace std;
 
 class Tile {
-    Piece *piece;
-    string color;
     string name;
+    string color;
+    Piece *piece;
 
   public:
     explicit Tile(string color = "", string name = "", Piece *piece = nullptr);
