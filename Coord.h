@@ -23,4 +23,10 @@ class Coord {
     static Coord *merge(const Coord c1[], const Coord c2[], int l1, int l2);
 };
 
+struct MovePrevNxt{
+    Coord CurrentPos;
+    Coord NextPos;
+    MovePrevNxt(Coord CurrentPos, Coord NextPos);
+};
+
 #endif
