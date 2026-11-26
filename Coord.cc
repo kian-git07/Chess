@@ -37,4 +37,4 @@ string Coord::compName(int x, int y)
     return oss.str();
 }
 
-MovePrevNxt::MovePrevNxt(Coord CurrentPos, Coord NextPos) : CurrentPos{CurrentPos}, NextPos{NextPos} {}
+MovePrevNext::MovePrevNxt(Coord CurrentPos, Coord NextPos) : CurrentPos{CurrentPos}, NextPos{NextPos} {}
