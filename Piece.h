@@ -1,6 +1,7 @@
 #ifndef PIECE_H
 #define PIECE_H
 #include <string>
+#include <vector>
 #include "Coord.h"
 #include "Tile.h"
 
@@ -20,7 +21,7 @@ class Piece {
     // 1 => square is now attacked (This is what is generated/calculated)
     // -1 => square is already occupied by a piece that is friendly
     // -2 => square is already occupied by a piece that is enemy
-    virtual int **generateValidMoves(const Piece *piece, const Tile **board, int xsize, int ysize) const = 0;
+    virtual int **generateValidMoves(const Piece *piece, const vector<vector<Tile>> board, int xsize, int ysize) const = 0;
     virtual bool checkValidMove(Coord coord) const = 0;
     string getColor() const;
     string getType() const;
