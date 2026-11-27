@@ -36,17 +36,17 @@ class Pawn : public Piece {
 
 class Knight : public Piece {
     public:
-        vector<vector<Coord>> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        vector<Coord> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
 };
 
 class King : public Piece {
     public:
-        vector<vector<Coord>> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        vector<Coord> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
 };
 
 class Queen : public Piece {
     public:
-        vector<vector<Coord>> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        vector<Coord> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
 };
 
 class Rook : public Piece {
