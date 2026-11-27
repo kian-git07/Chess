@@ -20,10 +20,9 @@ class Board {
     // Prints the given board
     string print() const;
     // Returns the board
-    vector<vector<Tile>> getBoard() const;
+    vector<vector<Tile>> &getBoard() const;
     int getXsize() const;
     int getYsize() const;
-
 };
 
 std::ostream &operator<<(std::ostream &out, const Board b);

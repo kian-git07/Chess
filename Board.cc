@@ -74,7 +74,7 @@ string Board::print() const
     return os.str();
 }
 
-vector<vector<Tile>> Board::getBoard() const { return board; }
+vector<vector<Tile>> &Board::getBoard() { return board; }
 int Board::getXsize() const { return xsize; }
 int Board::getYsize() const { return ysize; }
 
