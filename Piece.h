@@ -11,10 +11,11 @@ class Piece {
     string color;
     string type; // The piece type
     string symbol;
+    Coord coord;
 
     public:
     // Generates and array of valid moves for the piece
-    explicit Piece(string color, string type);
+    explicit Piece(string color, string type, Coord coord);
 
     // Returns a 2-D array that has 
     // 0 => Empty square

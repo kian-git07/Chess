@@ -2,8 +2,9 @@
 #define KING_H
 #include "Piece.h"
 
-class King : public Piece {
-    public:
+class King : public Piece
+{
+  public:
     Coord *generateValidMove();
     bool checkValidMove(Coord c) const;
 };

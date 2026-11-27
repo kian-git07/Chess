@@ -7,7 +7,7 @@ using namespace std;
 
 class Moves {
     // Generates a list of coords that is valid for the given piece
-    virtual Coord *generateValidMove(const Piece *Piece) const;
+    virtual Coord *generateValidMove(const Piece *Piece) const = 0;
     
 
     // Generates the coordinate for the move based on the number of steps
