@@ -14,6 +14,8 @@ string Coord::invalidCoordMsg(int x, int y)
 Coord::Coord(int x, int y) : x{x}, y{y}
 {}
 
+bool Coord::operator!() const { return (x < 0 || y < 0); }
+
 int Coord::getX() const { return x; }
 int Coord::getY() const { return y; }
 void Coord::setX(int x) { this->x = x; }

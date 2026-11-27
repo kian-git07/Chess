@@ -11,6 +11,7 @@ class Coord {
     static string invalidCoordMsg(int x, int y);
     public:
     Coord(int x, int y);
+    bool operator!() const;
     int getX() const;
     int getY() const;
     void setX(int x);
