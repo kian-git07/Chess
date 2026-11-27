@@ -6,13 +6,16 @@
 
 using namespace std;
 
+Terminal::Terminal(ostream &out, istream &in) : out{out}, in{in}
+{}
+
 void Terminal::display(const Board &board) {
     board.print();
 }
 
 Coord Terminal::getMove() {
     string square;
-    if (!(cin >> square)) throw "Cannot read a square from the terminal";
+    if (!(in >> square)) throw "Cannot read a square from the terminal";
     return parseSquare(square);
 }
 
@@ -55,7 +58,7 @@ void Terminal::showCheck(const string &player) const {
 void Terminal::showCheckmate(const string &winner) {
     const string name = colorName(winner);
     awardWin(name);
-    cout << "Checkmate! " << name << " wins!\n";
+    out << "Checkmate! " << name << " wins!\n";
 }
 
 void Terminal::showStalemate() {

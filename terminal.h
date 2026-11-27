@@ -1,7 +1,8 @@
-#ifndef TERMINAL_H
+#ifndef TEMRINAL_H
 #define TERMINAL_H
 
 #include <string>
+#include <iostream>
 
 #include "InputOutput.h"
 
@@ -11,12 +12,14 @@ class Terminal : public InputOutput {
     
     int whiteHalfPoints = 0;
     int blackHalfPoints = 0;
+    ostream &out;
+    istream &in;
 
     // Awards one point to the given player
     void awardWin(const string &winner);
 
     public:
-
+        Terminal(ostream &out, istream &in);
         // Displays the current board in the terminal
         void display(const Board &board) override;
 
