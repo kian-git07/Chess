@@ -10,7 +10,7 @@ class Coord {
 
     static string invalidCoordMsg(int x, int y);
     public:
-    Coord(int x = -1, int y = -1);
+    Coord(int x, int y);
     int getX() const;
     int getY() const;
     void setX(int x);
@@ -18,9 +18,6 @@ class Coord {
 
     // Computes the letter name for a given coordinate in the array
     static string compName(int x, int y);
-
-    // Merges two coordinate arrays
-    static Coord *merge(const Coord c1[], const Coord c2[], int l1, int l2);
 };
 
 struct MovePrevNext{

@@ -12,10 +12,7 @@ string Coord::invalidCoordMsg(int x, int y)
 }
 
 Coord::Coord(int x, int y) : x{x}, y{y}
-{
-    if (x < 0 || y < 0)
-        cerr << invalidCoordMsg(x, y);
-}
+{}
 
 int Coord::getX() const { return x; }
 int Coord::getY() const { return y; }
