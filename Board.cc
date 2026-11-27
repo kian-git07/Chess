@@ -58,7 +58,7 @@ string Board::print() const
         for (int i = 0; i < xsize; ++i)
         {
             Piece *p = board[xIndex][yIndex].getPiece();
-            os << (p == nullptr ? " " : p->getSym());
+            os << (p == nullptr ? " " : p->Sym());
             ++yIndex;
         }
         os << "|" << endl;
