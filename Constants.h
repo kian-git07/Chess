@@ -4,7 +4,7 @@ struct CONST
 {
     CONST() = delete;
 
-    static inline const string W_PWAN = "P";
+    static inline const string W_PAWN = "P";
     static inline const string W_QUEEN = "Q";
     static inline const string W_KING = "K";
     static inline const string W_KNIGHT = "S";
