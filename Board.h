@@ -2,7 +2,7 @@
 #define BOARD_H
 #include "Tile.h"
 #include <vector>
-#include "Queue.h"
+#include "queue.h"
 #include "Coord.h"
 
 class Board {
