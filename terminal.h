@@ -3,8 +3,11 @@
 
 #include <string>
 #include <iostream>
+#include <map>
 
 #include "InputOutput.h"
+#include "Piece.h"
+#include "Coord.h"
 
 using namespace std;
 
@@ -17,6 +20,8 @@ class Terminal : public InputOutput {
 
     // Awards one point to the given player
     void awardWin(const string &winner);
+
+    void showModes() const;
 
     public:
         Terminal(ostream &out, istream &in);
@@ -44,6 +49,11 @@ class Terminal : public InputOutput {
         // Prints the accumulated score for both players
         void showFinalScore() const;
 
+        string getName() const;
+
+        void printPlayerMoveOp(const map<Piece *, vector<Coord>> &list) const;
+
+        Data getUserMove(const map<Piece *, vector<Coord>> &list) const;
 };
 
 #endif

@@ -1,6 +1,9 @@
 #include "terminal.h"
+#include "Piece.h"
+#include "Coord.h"
 
 #include <iostream>
+#include <sstream>
 
 #include "board.h"
 
@@ -83,4 +86,35 @@ void Terminal::showFinalScore() const {
 void Terminal::awardWin(const string &winner) {
     if (winner == "White") whiteHalfPoints += 2;
     else blackHalfPoints += 2;
+}
+
+void Terminal::showModes() const
+{
+    out << "Choose from the following modes: " << endl;
+    out << "\t1. Human vs Human" << endl;
+    out << "\t2. Humuan vs Computer" << endl;
+    out << "\t3. Computer vs Computer" << endl;
+}
+
+string Terminal::getName() const
+{
+    string name;
+    out << "Please enter your name: ";
+    in >> name;
+    return name;
+}
+
+void Terminal::printPlayerMoveOp(const map<Piece *, vector<Coord>> &list) const
+{
+    ostringstream os;
+    os << "The move options are: " << endl;
+
+    for (const auto &[piece, options] : list)
+        for (const auto &coord : options)
+            os << "\t" << piece->Sym() << "->" << Coord::compName(coord) << endl;
+    out << os.str();
+}
+
+Data Terminal::getUserMove(const map<Piece *, vector<Coord>> &list) const
+{
 }

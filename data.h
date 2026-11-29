@@ -18,6 +18,9 @@ class Data {
         Data(Coord from, Coord to);
         Data(Coord from, Coord to, char promotion);
 
+        Coord getFrom() const;
+        Coord getTo() const;
+
         friend ostream &operator<<(ostream &out, const Data &move);
 };
 

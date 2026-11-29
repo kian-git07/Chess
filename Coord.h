@@ -19,13 +19,7 @@ class Coord {
 
     // Computes the letter name for a given coordinate in the array
     static string compName(int x, int y);
+    static string compName(Coord c);
 };
-
-struct MovePrevNext{
-    Coord CurrentPos;
-    Coord NextPos;
-    MovePrevNext(Coord CurrentPos, Coord NextPos);
-};
-
 
 #endif

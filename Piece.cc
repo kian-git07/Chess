@@ -8,11 +8,9 @@
 
 using namespace std;
 
-Piece::Piece(string color, string type) : color{color}, id{id} {}
+Piece::Piece(string color, string symbol) : color{color}, symbol{symbol} {}
 
 string Piece::Color() const { return color; }
-
-string Piece::Id() const { return id; }
 
 string Piece::Sym() const { return symbol; }
 

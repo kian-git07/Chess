@@ -41,3 +41,6 @@ ostream &operator<<(ostream &out, const Data &move) {
     if (move.promotion != '\0') out << ' ' << move.promotion;
     return out;
 }
+
+Coord Data::getFrom() const { return from; }
+Coord Data::getTo() const { return to; }

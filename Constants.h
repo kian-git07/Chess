@@ -20,6 +20,11 @@ struct CONST
 
     static inline const string WHITE = "w";
     static inline const string BLACK = "b";
+
+    static inline const int XSIZE = 8;
+    static inline const int YSIZE = 9;
+
+    static inline const vector<string> pieceIndex = { "Pawn", "Queen", "King", "Knight", "Bishop", "Rook" };
 };
 
 #endif
