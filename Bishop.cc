@@ -1,8 +1,12 @@
 #include "Piece.h"
-#include "Tile.h"
+#include "Constants.h"
 
-vector<Coord> Bishop::generateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const
-{}
+Bishop::Bishop(string color) : Piece{color, "bishop"}
+{
+    setSym(color == CONST::WHITE ? CONST::W_BISHOP : CONST::B_BISHOP);
+}
 
-bool Bishop::checkValidMove(Coord coord) const
-{}
+vector<Coord> Bishop::generateValidMoves(const Piece *piece, const vector<vector<Tile>> &board) const
+{
+    return movesInDirections(piece, board, {{1, 1}, {1, -1}, {-1, -1}, {-1, 1}}, true);
+}
