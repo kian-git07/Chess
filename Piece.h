@@ -4,9 +4,10 @@
 #include <vector>
 #include <map>
 #include "Coord.h"
-#include "Tile.h"
 
 using namespace std;
+
+class Tile;
 
 class Piece {
     string color;
@@ -36,27 +37,37 @@ class Pawn : public Piece {
 
 class Knight : public Piece {
     public:
-        vector<Coord> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        explicit Knight(string color);
+        vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const override;
+        bool checkValidMove(Coord coord) const override;
 };
 
 class King : public Piece {
     public:
-        vector<Coord> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        explicit King(string color);
+        vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const override;
+        bool checkValidMove(Coord coord) const override;
 };
 
 class Queen : public Piece {
     public:
-        vector<Coord> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        explicit Queen(string color);
+        vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const override;
+        bool checkValidMove(Coord coord) const override;
 };
 
 class Rook : public Piece {
     public:
-        vector<vector<Coord>> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        explicit Rook(string color);
+        vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const override;
+        bool checkValidMove(Coord coord) const override;
 };
 
 class Bishop : public Piece {
     public:
-        vector<vector<Coord>> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        explicit Bishop(string color);
+        vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const override;
+        bool checkValidMove(Coord coord) const override;
 };
 
 #endif

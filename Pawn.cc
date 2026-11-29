@@ -1,6 +1,7 @@
 #include <vector>
 #include <iostream>
 #include "Piece.h"
+#include "Tile.h"
 #include "Constants.h"
 
 using namespace std;
