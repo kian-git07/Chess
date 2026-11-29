@@ -1,23 +1,35 @@
 #ifndef PIECE_H
 #define PIECE_H
+#include <array>
+#include <initializer_list>
 #include <string>
 #include <vector>
-#include <map>
 #include "Coord.h"
-#include "Tile.h"
 
 using namespace std;
+
+class Tile;
 
 class Piece {
     string color;
     string symbol;
+    bool moved = false;
+
+    protected:
+    using Position = vector<vector<const Piece *>>;
+
+    static Position getPosition(const vector<vector<Tile>> &board);
+    static bool onBoard(Coord square, const Position &position);
+    static bool clearPath(Coord from, Coord to, const Position &position);
+    static bool isAttacked(Coord square, const string &color, const Position &position);
+    static vector<Coord> movesInDirections(const Piece *piece, const vector<vector<Tile>> &board,
+                                          initializer_list<array<int, 2>> directions, bool sliding);
 
     public:
-    Piece(string color, string symbool);
     // Generates and array of valid moves for the piece
-    //explicit Piece(string color, string sym);
-    virtual vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
-    virtual bool checkValidMove(Coord coord) const;
+    explicit Piece(string color, string symbol);
+    virtual vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> &board) const = 0;
+    virtual bool checkValidMove(Coord coord) const = 0;
     virtual bool movedDouble();
     string Color() const;
     string Sym() const;
@@ -29,39 +41,39 @@ class Pawn : public Piece {
     public:
         Pawn(string color, string symbol);
         Coord enpassant(int xcurr, int ycurr, string opColor, vector<vector<Tile>> board) const;
-        bool movedDouble() const;
+        bool movedDouble() const override;
         void finishedDouble();
         vector<Coord> generateValidMoves(Coord currLoc, const vector<vector<Tile>> board) const;
 };
 
 class Knight : public Piece {
     public:
-        Knight(string color, string symbol);
-        vector<Coord> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        explicit Knight(string color);
+        vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> &board) const override;
 };
 
 class King : public Piece {
     public:
-        King(string color, string symbol);
-        vector<Coord> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        explicit King(string color);
+        vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> &board) const override;
 };
 
 class Queen : public Piece {
     public:
-        Queen(string color, string symbol);
-        vector<Coord> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        explicit Queen(string color);
+        vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> &board) const override;
 };
 
 class Rook : public Piece {
     public:
-        Rook(string color, string symbol);
-        vector<vector<Coord>> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        explicit Rook(string color);
+        vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> &board) const override;
 };
 
 class Bishop : public Piece {
     public:
-        Bishop(string color, string symbol);
-        vector<vector<Coord>> genereateValidMoves(const Piece *piece, const vector<vector<Tile>> board) const;
+        explicit Bishop(string color);
+        vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> &board) const override;
 };
 
 #endif
