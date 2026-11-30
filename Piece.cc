@@ -150,3 +150,15 @@ vector<Coord> Piece::movesInDirections(const Piece *piece, const vector<vector<T
     }
     return moves;
 }
+
+ bool Piece::checkSquareAttacked(Coord square, const string &color, const vector<vector<Tile>> &board, const Data *move = nullptr){
+    Position position = getPosition(board);
+    if(move != nullptr){
+        Coord from = move->getFrom();
+        Coord to = move->getTo();
+        position[to.getX()][to.getY()] = position[from.getX()][from.getY()];
+        position[from.getX()][from.getY()] = nullptr;
+
+        return isAttacked(square, color, position);
+    }
+ }
