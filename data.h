@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-#include "coord.h"
+#include "Coord.h"
 
 using namespace std;
 
@@ -14,6 +14,8 @@ class Data {
     char promotion = '\0'; // For pawns, when applicable.
 
     public:
+        Coord getFrom();
+        Coord getTo();
 
         Data(Coord from, Coord to);
         Data(Coord from, Coord to, char promotion);
