@@ -33,9 +33,9 @@ static void writeSquare(ostream &out, Coord square) {
         << static_cast<char>('1' + square.getY());
 }
 
-void Data::getTo() { return to; }
+Coord Data::getTo() { return to; }
 
-void Data::getFrom() { return from; }
+Coord Data::getFrom() { return from; }
 
 ostream &operator<<(ostream &out, const Data &move) {
     out << "move ";
