@@ -8,10 +8,12 @@
 
 using namespace std;
 
+class Data;
 class Tile;
 
 class Piece {
     string color;
+    string id;
     string symbol;
     bool moved = false;
 
@@ -27,10 +29,12 @@ class Piece {
 
     public:
     // Generates and array of valid moves for the piece
-    explicit Piece(string color, string symbol);
+    explicit Piece(string color, string type);
     virtual vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> &board) const = 0;
-    virtual bool checkValidMove(Coord coord) const = 0;
-    virtual bool movedDouble();
+    bool checkValidMove(Coord coord, const vector<vector<Tile>> &board) const;
+    virtual bool movedDouble() const;
+    bool hasMoved() const;
+    void markMoved();
     string Color() const;
     string Sym() const;
     void setSym(string symbol);
@@ -45,6 +49,7 @@ class Pawn : public Piece {
         bool movedDouble() const override;
         void finishedDouble();
         vector<Coord> generateValidMoves(Coord currLoc, const vector<vector<Tile>> board) const;
+        vector<Coord> generateValidMoves(const Piece *piece, const vector<vector<Tile>> &board) const override;
 };
 
 class Knight : public Piece {
