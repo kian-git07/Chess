@@ -7,6 +7,7 @@
 #include "Coord.h"
 #include "data.h"
 #include "Board.h"
+#include "Constants.h"
 #include "terminal.h"
 
 using namespace std;
@@ -40,20 +41,26 @@ class HumanPlayer : public Player{
 class ComputerPlayer : public Player{
     int level;
     string color;
+    Board &b;
     // returns a vector valid moves of all the pieces
-    vector<Data> getValidMoves(Board &board);
+    vector<Data> getValidMoves(Board &board, const string &color);
     // checks if there is an enemy peice at the final coord 
     // that could be captured
-    bool checkIfCapture(Board &board, Coord &coordinate);
+    bool checkIfCapture(Board &board, const Coord &coordinate);
     // checks if the king of the specified color is under check
-    bool IsCheck(Board &board, string color);
+    bool IsCheck(Board &board, string &color, const Data *move = nullptr);
+
+    bool checkAvoidCapture(Board &board, const Data &move);
+
+    Data pickRandom(const vector<Data> &moves);
+
     public:
-        ComputerPlayer(int level, string color);   
-        virtual Data generateMove();
+        ComputerPlayer(int level, string color, Board &b);   
+        Data generateMove() override;
         Data genL1(Board &board);
         Data genL2(Board &board);
         Data genL3(Board &board);
-        ~ComputerPlayer();
+        ~ComputerPlayer() = default;
 };
 
 #endif

@@ -34,6 +34,7 @@ class Piece {
     string Color() const;
     string Sym() const;
     void setSym(string symbol);
+    static bool checkSquareAttacked(Coord square, const string &color, const vector<vector<Tile>> &board, const Data *move = nullptr);
 };
 
 class Pawn : public Piece {
