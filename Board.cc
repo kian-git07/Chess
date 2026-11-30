@@ -32,23 +32,23 @@ void Board::setPieces(vector<vector<Tile>> &board)
         }
     }
 
-    board.at(0).at(0).setPiece(new Rook{CONST::BLACK, CONST::B_ROOK});
-    board.at(1).at(0).setPiece(new Knight{CONST::BLACK, CONST::B_KNIGHT});
-    board.at(2).at(0).setPiece(new Bishop{CONST::BLACK, CONST::B_BISHOP});
-    board.at(3).at(0).setPiece(new Queen{CONST::BLACK, CONST::B_QUEEN});
-    board.at(4).at(0).setPiece(new King{CONST::BLACK, CONST::B_KING});
-    board.at(5).at(0).setPiece(new Bishop{CONST::BLACK, CONST::B_BISHOP});
-    board.at(6).at(0).setPiece(new Bishop{CONST::BLACK, CONST::B_KNIGHT});
-    board.at(7).at(0).setPiece(new Rook{CONST::BLACK, CONST::B_ROOK});
+    board.at(0).at(0).setPiece(new Rook{CONST::BLACK});
+    board.at(1).at(0).setPiece(new Knight{CONST::BLACK});
+    board.at(2).at(0).setPiece(new Bishop{CONST::BLACK});
+    board.at(3).at(0).setPiece(new Queen{CONST::BLACK});
+    board.at(4).at(0).setPiece(new King{CONST::BLACK});
+    board.at(5).at(0).setPiece(new Bishop{CONST::BLACK});
+    board.at(6).at(0).setPiece(new Knight{CONST::BLACK});
+    board.at(7).at(0).setPiece(new Rook{CONST::BLACK});
 
-    board.at(0).at(7).setPiece(new Rook{CONST::WHITE, CONST::W_ROOK});
-    board.at(1).at(7).setPiece(new Knight{CONST::WHITE, CONST::W_KNIGHT});
-    board.at(2).at(7).setPiece(new Bishop{CONST::WHITE, CONST::W_BISHOP});
-    board.at(3).at(7).setPiece(new Queen{CONST::WHITE, CONST::W_QUEEN});
-    board.at(4).at(7).setPiece(new King{CONST::WHITE, CONST::W_KING});
-    board.at(5).at(7).setPiece(new Bishop{CONST::WHITE, CONST::W_BISHOP});
-    board.at(6).at(7).setPiece(new Bishop{CONST::WHITE, CONST::W_KNIGHT});
-    board.at(7).at(7).setPiece(new Rook{CONST::WHITE, CONST::W_ROOK});
+    board.at(0).at(7).setPiece(new Rook{CONST::WHITE});
+    board.at(1).at(7).setPiece(new Knight{CONST::WHITE});
+    board.at(2).at(7).setPiece(new Bishop{CONST::WHITE});
+    board.at(3).at(7).setPiece(new Queen{CONST::WHITE});
+    board.at(4).at(7).setPiece(new King{CONST::WHITE});
+    board.at(5).at(7).setPiece(new Bishop{CONST::WHITE});
+    board.at(6).at(7).setPiece(new Knight{CONST::WHITE});
+    board.at(7).at(7).setPiece(new Rook{CONST::WHITE});
 
     for (int i = 0; i < 8; ++i)
     {

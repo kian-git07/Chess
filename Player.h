@@ -3,7 +3,7 @@
 #include <iostream>
 #include <string>
 #include <map>
-#include "queue.h"
+#include "Queue.h"
 #include "Coord.h"
 #include "data.h"
 #include "Board.h"
