@@ -19,6 +19,7 @@ vector<Data> ComputerPlayer::getValidMoves(Board &board){
     for(int row = 0; row < 8; row++){
         for(int col = 0; col < 8; col++){
             Piece *p = Tile[row][col].getPiece();
+            if(p == nullptr){ continue; }
             if(p->Color() != color){ continue; }
             if(p == nullptr){ continue; }
             vector<Coord> moves = p->generateValidMoves(p, Tile);
@@ -31,7 +32,13 @@ vector<Data> ComputerPlayer::getValidMoves(Board &board){
 }
 
 bool ComputerPlayer::checkIfCapture(Board &board, Coord &coordinate){
-
+    auto &Tile = board.getBoard();
+    bool flag = false;
+    Piece *p = Tile[coordinate.getX()][coordinate.getY()].getPiece();
+    if(p == nullptr){ return flag; }
+    if(p->Color() = color){ return flag; }
+    flag = true;
+    return flag;
 }
 
 Data ComputerPlayer::genL1(Board &board){
@@ -41,7 +48,22 @@ Data ComputerPlayer::genL1(Board &board){
 }
 
 Data ComputerPlayer::genL2(Board &board){
-    vector<Data> PossibleMoves= getValidMoves(board);
-    vector<Data> 
+    vector<Data> PossibleMoves = getValidMoves(board);
+    vector<Data> preferredMoves;
+    for(int i = 0; i < PossibleMoves.size(); i++){
+        if(checkIfCapture(board, PossibleMoves[i].getTo())){
+            preferredMoves.push_back(PossibleMoves[i]);
+        }
+    }
+    if(preferredMoves.size() != 0){
+        int moveIdx = rand() % preferredMoves.size();
+        return preferredMoves[moveIdx];
+    }
+    return PossibleMoves[rand() % PossibleMoves.size()];
+
+}
+
+Data ComputerPlayer::genL3(Board &board){
+    
 }
 
