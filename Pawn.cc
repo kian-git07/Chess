@@ -1,48 +1,58 @@
-#include <vector>
-#include <iostream>
 #include "Piece.h"
 #include "Tile.h"
 #include "Constants.h"
 
-using namespace std;
+Pawn::Pawn(string color, string symbol) : Piece{color, "pawn"}
+{
+    setSym(symbol);
+}
 
 bool Pawn::movedDouble() const { return duble; }
 void Pawn::finishedDouble() { duble = true; }
 
 Coord Pawn::enpassant(int x, int y, string opColor, vector<vector<Tile>> board) const
 {
-    if (y < 3) return Coord{-1, -1}; // Impossible to have enpassant possible
-
-    if (x > 0 && board.at(x - 1).at(y).getPiece()->Color() == opColor)
-        if (board.at(x - 1).at(y).getPiece()->movedDouble() == true)
-            return Coord{x - 1, y};
-
-    else if (x < board.size() && board.at(x + 1).at(y).getPiece()->Color() == opColor)
-        if (board.at(x + 1).at(y).getPiece()->movedDouble() == true)
-            return Coord{x + 1, y};
+    if (y < 3) return Coord{-1, -1};
+    for (int file : {x - 1, x + 1})
+    {
+        if (file < 0 || file >= static_cast<int>(board.size()) || y >= static_cast<int>(board[file].size()))
+        {
+            continue;
+        }
+        const Piece *neighbor = board[file][y].getPiece();
+        if (neighbor && neighbor->Color() == opColor && neighbor->movedDouble())
+        {
+            return Coord{file, y};
+        }
+    }
     return Coord{-1, -1};
 }
 
-vector<Coord> Pawn::generateValidMoves(Coord currLoc,const vector<vector<Tile>> board) const
+vector<Coord> Pawn::generateValidMoves(Coord currLoc, const vector<vector<Tile>> board) const
 {
-    vector<Coord> validCoords;
-    string opColor = (Color() == CONST::WHITE) ? CONST::BLACK : CONST::WHITE;
-    int x = currLoc.getX();
-    int y = currLoc.getY();
+    vector<Coord> moves;
+    const bool white = Color() == CONST::WHITE;
+    const int x = currLoc.getX();
+    const int y = currLoc.getY();
+    const int nextRank = y + (white ? -1 : 1);
+    if (x < 0 || x >= static_cast<int>(board.size())
+        || nextRank < 0 || nextRank >= static_cast<int>(board[x].size())) return moves;
 
-    if (y <= 0)
+    if (!board[x][nextRank].getPiece()) moves.push_back(Coord{x, nextRank});
+    const Coord enp = enpassant(x, y, white ? CONST::BLACK : CONST::WHITE, board);
+    if (enp != Coord{-1, -1}) moves.push_back(enp);
+    return moves;
+}
+
+vector<Coord> Pawn::generateValidMoves(const Piece *piece, const vector<vector<Tile>> &board) const
+{
+    if (!piece) return {};
+    for (int x = 0; x < static_cast<int>(board.size()); ++x)
     {
-        cerr << "Got a y value less than or equal to 0 in generating a valid move!" << endl;
-        throw;
+        for (int y = 0; y < static_cast<int>(board[x].size()); ++y)
+        {
+            if (board[x][y].getPiece() == piece) return generateValidMoves(Coord{x, y}, board);
+        }
     }
-
-    // Note, a pawn should never be on the 0 square, it will always promote
-    if (y > 0 && board.at(x).at(y - 1).getPiece() == nullptr) 
-        validCoords.push_back(Coord{x, y - 1});
-
-
-    // Checking for enpassant
-    Coord enp = enpassant(x, y, opColor, board);
-    if (enp != Coord{-1, -1}) validCoords.push_back(enp);
-    return validCoords;
+    return {};
 }

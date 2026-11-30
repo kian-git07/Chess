@@ -1,6 +1,7 @@
 #include "Piece.h"
 #include "Constants.h"
 #include "Tile.h"
+#include "data.h"
 #include <cstdlib>
 
 using namespace std;
@@ -87,7 +88,7 @@ bool Piece::isAttacked(Coord square, const string &color, const Position &positi
             if (type == "knight" && horizontal * vertical == 2) return true;
             if (type == "pawn" || attacker->symbol == CONST::W_PAWN || attacker->symbol == CONST::B_PAWN)
             {
-                int forward = attacker->color == CONST::WHITE ? 1 : -1;
+                int forward = attacker->color == CONST::WHITE ? -1 : 1;
                 if (horizontal == 1 && dy == forward) return true;
             }
 
@@ -151,14 +152,16 @@ vector<Coord> Piece::movesInDirections(const Piece *piece, const vector<vector<T
     return moves;
 }
 
- bool Piece::checkSquareAttacked(Coord square, const string &color, const vector<vector<Tile>> &board, const Data *move = nullptr){
+bool Piece::checkSquareAttacked(Coord square, const string &color, const vector<vector<Tile>> &board,
+                                const Data *move)
+{
     Position position = getPosition(board);
-    if(move != nullptr){
-        Coord from = move->getFrom();
-        Coord to = move->getTo();
+    if (move)
+    {
+        const Coord from = move->getFrom();
+        const Coord to = move->getTo();
         position[to.getX()][to.getY()] = position[from.getX()][from.getY()];
         position[from.getX()][from.getY()] = nullptr;
-
-        return isAttacked(square, color, position);
     }
- }
+    return isAttacked(square, color, position);
+}
