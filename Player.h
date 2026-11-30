@@ -2,10 +2,14 @@
 #define PLAYER_H
 #include <iostream>
 #include <string>
+#include <map>
 #include "queue.h"
 #include "Coord.h"
 #include "data.h"
 #include "Board.h"
+#include "terminal.h"
+
+using namespace std;
 
 class Player{
     public:
@@ -15,14 +19,22 @@ class Player{
 class HumanPlayer : public Player{
     string name;
     string color;
+    Terminal t;
+    Board &b;
+    vector<vector<Tile>> board;
+
+    map<Piece *, vector<Coord>> list;
+    int adjmap[CONST::XSIZE][CONST::YSIZE];
+
+    void extractPieces(map<Piece *, vector<Coord>> list, int startIndex);
+
     public:
-        HumanPlayer(string name, string color);
+        HumanPlayer(string color, Terminal t, Board &b);
         virtual Data generateMove();
         string getName();
         void setName(string name);
         string getColor();
         void setColor(string color);
-        ~HumanPlayer();
 };
 
 class ComputerPlayer : public Player{

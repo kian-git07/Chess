@@ -1,4 +1,6 @@
+#include "Piece.h"
 #include "Board.h"
+#include "Constants.h"
 #include <vector>
 #include <iostream>
 #include <sstream>
@@ -18,6 +20,42 @@ string Board::computeName(int x, int y)
     os << char('H' - x) << y + 1;
 }
 
+void Board::setPieces(vector<vector<Tile>> &board)
+{
+    for (int i = 0; i < xsize; ++i)
+    {
+        for (int j = 0; j < ysize; ++j)
+        {
+            delete board.at(i).at(j).getPiece();
+            board.at(i).at(j).setPiece(nullptr);
+        }
+    }
+
+    board.at(0).at(0).setPiece(new Rook{CONST::BLACK, CONST::B_ROOK});
+    board.at(1).at(0).setPiece(new Knight{CONST::BLACK, CONST::B_KNIGHT});
+    board.at(2).at(0).setPiece(new Bishop{CONST::BLACK, CONST::B_BISHOP});
+    board.at(3).at(0).setPiece(new Queen{CONST::BLACK, CONST::B_QUEEN});
+    board.at(4).at(0).setPiece(new King{CONST::BLACK, CONST::B_KING});
+    board.at(5).at(0).setPiece(new Bishop{CONST::BLACK, CONST::B_BISHOP});
+    board.at(6).at(0).setPiece(new Bishop{CONST::BLACK, CONST::B_KNIGHT});
+    board.at(7).at(0).setPiece(new Rook{CONST::BLACK, CONST::B_ROOK});
+
+    board.at(0).at(7).setPiece(new Rook{CONST::WHITE, CONST::W_ROOK});
+    board.at(1).at(7).setPiece(new Knight{CONST::WHITE, CONST::W_KNIGHT});
+    board.at(2).at(7).setPiece(new Bishop{CONST::WHITE, CONST::W_BISHOP});
+    board.at(3).at(7).setPiece(new Queen{CONST::WHITE, CONST::W_QUEEN});
+    board.at(4).at(7).setPiece(new King{CONST::WHITE, CONST::W_KING});
+    board.at(5).at(7).setPiece(new Bishop{CONST::WHITE, CONST::W_BISHOP});
+    board.at(6).at(7).setPiece(new Bishop{CONST::WHITE, CONST::W_KNIGHT});
+    board.at(7).at(7).setPiece(new Rook{CONST::WHITE, CONST::W_ROOK});
+
+    for (int i = 0; i < 8; ++i)
+    {
+        board.at(i).at(1).setPiece(new Pawn{CONST::BLACK, CONST::B_PAWN});
+        board.at(i).at(6).setPiece(new Pawn{CONST::WHITE, CONST::W_PAWN});
+    }
+}
+
 Board::Board(int xsize = 8, int ysize = 8) : xsize{xsize}, ysize{ysize}
 {
     for (int i = 0; i < xsize; ++i)
@@ -26,6 +64,7 @@ Board::Board(int xsize = 8, int ysize = 8) : xsize{xsize}, ysize{ysize}
         for (int j = 0; j < ysize; ++j)
             board.at(j).push_back(Tile(computeName(i, j), computeColor(i, j), nullptr));
     }
+    setPieces(board);
 }
 
 string line(int len) 
@@ -82,4 +121,19 @@ ostream &operator<<(ostream &out, const Board b) { out << b; }
 istream &operator>>(istream &in, Board board)
 {
 
+}
+
+void Board::move(const Data pos)
+{
+    Coord from = pos.getFrom();
+    Coord to = pos.getTo();
+
+    Piece *fromPiece = board.at(from.getX()).at(from.getY()).getPiece();
+    Piece *deletedToPiece = board.at(to.getX()).at(to.getY()).getPiece();
+
+    delete board.at(from.getX()).at(from.getY()).getPiece(); // Delete piece at old position
+    board.at(from.getX()).at(from.getY()).setPiece(nullptr); // Set from tile piece position to nullptr
+    board.at(to.getX()).at(to.getY()).setPiece(fromPiece);   // Set to position to the new piece
+
+    delete deletedToPiece; // Safe as empty piece should always be nullptr
 }

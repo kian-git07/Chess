@@ -17,10 +17,14 @@ class Board {
     public:
     explicit Board(int xsize = 8, int ysize = 8);
 
+    void setPieces(vector<vector<Tile>> &board);
+
+    void move(const Data pos);
+
     // Prints the given board
     string print() const;
     // Returns the board
-    vector<vector<Tile>> &getBoard() const;
+    vector<vector<Tile>> &getBoard();
     int getXsize() const;
     int getYsize() const;
 };

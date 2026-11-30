@@ -38,4 +38,4 @@ string Coord::compName(int x, int y)
     return oss.str();
 }
 
-MovePrevNext::MovePrevNext(Coord CurrentPos, Coord NextPos) : CurrentPos{CurrentPos}, NextPos{NextPos} {}
+string Coord::compName(Coord c) { return compName(c.getX(), c.getY()); }
