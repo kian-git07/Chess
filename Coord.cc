@@ -18,6 +18,9 @@ bool Coord::operator!=(Coord c) const
 {
     return x != c.getX() || y != c.getY();
 }
+
+bool Coord::operator==(Coord c) const { return !(*this != c); }
+
 int Coord::getX() const { return x; }
 int Coord::getY() const { return y; }
 void Coord::setX(int x) { this->x = x; }
@@ -31,11 +34,18 @@ string Coord::compName(int x, int y)
         return "";
     }
 
-    char letter = 'H' - x;
+    char letter = 'A' + x;
     ostringstream oss;
-    oss << letter << y;
+    oss << letter << 8 - y;
 
     return oss.str();
 }
 
 string Coord::compName(Coord c) { return compName(c.getX(), c.getY()); }
+Coord Coord::compCoord(string move)
+{
+    int x = move[0] - 'A';
+    int y = 8 - move[1];
+
+    return Coord{x, y};
+}

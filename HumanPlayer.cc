@@ -22,7 +22,7 @@ void HumanPlayer::extractPieces(map<Piece *, vector<Coord>> list, int startIndex
     }
 }
 
-HumanPlayer::HumanPlayer(string color, Terminal t, Board &b) : 
+HumanPlayer::HumanPlayer(string color, Terminal &t, Board &b) : 
                             color{color}, t{t}, b{b}, board{b.getBoard()}
 { 
     name = t.getName(); 
@@ -31,15 +31,12 @@ HumanPlayer::HumanPlayer(string color, Terminal t, Board &b) :
     else
         extractPieces(list, 0);
     
-    for (int i = 0; i < CONST::XSIZE; ++i)
-        for (int j = 0; j < CONST::YSIZE; ++j)
-            adjmap[i][j] = 0;
 }
 
 Data HumanPlayer::generateMove()
 {
     t.printPlayerMoveOp(list);
-    Data playerMove = t.getUserMove(list);
+    Data playerMove = t.getUserMove();
     return playerMove;
 }
 

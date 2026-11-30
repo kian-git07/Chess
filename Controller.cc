@@ -10,34 +10,90 @@
 
 using namespace std;
 
-Controller::Controller(int xsize, int ysize, ostream &out, istream &in) : board{Board(xsize, ysize)}, out{out}, in{in}
+Controller::Controller(Board &b, ostream &out, istream &in) : b{b}, out{out}, in{in}
 {}
 
 void Controller::start(Player *p1, Player *p2)
 {
     Terminal t{cout, cin};
-    Board b;
-    auto &board = b.getBoard();
 
     bool alternator = false;
 
-    Data move = p1->generateMove();
+    string command = "";
     while (true)
     {
-        b.move(move); // Make the move on the board
+        in >> command;
 
-        move = p2->generateMove();
-        if (gameOver(board))
+        if (command == "resign")
+        {
+            t.showResignation(alternator ? CONST::BLACK : CONST::WHITE);
+            t.showFinalScore();
             break;
+        }
 
-        move = alternator ? p1->generateMove() : p2->generateMove();
+        if (command == "quit") break;
+
+        Data move = alternator ? p1->generateMove() : p2->generateMove();
+        b.move(move); // Make the move on the board
+        string color = alternator ? CONST::WHITE : CONST::BLACK;
+
+        if (alternator ? p2->IsCheck(b, CONST::BLACK) : p1->IsCheck(b, CONST::WHITE))
+            t.showCheck(alternator ? CONST::BLACK : CONST::WHITE);
+
+        if (gameOver(b, p1, p2))
+        {
+            t.showCheckmate(alternator ? CONST::WHITE : CONST::BLACK);
+            t.showFinalScore();
+            break;
+        }
+
+        if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
+        {
+            t.showStalemate();
+            t.showFinalScore();
+        }
         alternator = !alternator;
     }
 }
 
-bool Controller::gameOver(const vector<vector<Tile>> board) const
+bool Controller::stalemate(Board &b, string color)
 {
+    auto &board = b.getBoard();
+    for (int i = 0; i < int(board.size()); ++i)
+        for (int j = 0; j < int(board.at(i).size()); ++j)
+        {
+            Piece *p = board.at(i).at(j).getPiece();
+            if (p == nullptr || p->Color() != color) continue;
+            if (!p->generateValidMoves(p, board).empty()) return false;
+        }
+    return true;
+}
 
+Piece *findKing(const vector<vector<Tile>> board, string kingSym)
+{
+    for (int i = 0; i < int(board.size()); ++i)
+        for (int j = 0; j < int(board[i].size()); ++j)
+            if (board.at(i).at(j).getPiece()->Sym() == kingSym)
+                return board.at(i).at(j).getPiece();
+    return nullptr;
+}
+
+bool Controller::gameOver(Board &board, Player *p1, Player *p2) const
+{
+    auto &b = board.getBoard();
+    Piece *whiteKing = findKing(b, CONST::W_KING);
+    Piece *blackKing = findKing(b, CONST::B_KING);
+
+    if (whiteKing == nullptr || blackKing == nullptr)
+    {
+        throw "The king was not found";
+    }
+
+    if (whiteKing->generateValidMoves(whiteKing, b).empty() && p1->IsCheck(board, CONST::WHITE))
+        return true;
+    if (blackKing->generateValidMoves(blackKing, b).empty() && p1->IsCheck(board, CONST::BLACK))
+        return true;
+    return false;
 }
 
 void Controller::setUp()

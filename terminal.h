@@ -1,4 +1,4 @@
-#ifndef TEMRINAL_H
+#ifndef TERMINAL_H
 #define TERMINAL_H
 
 #include <string>
@@ -12,7 +12,6 @@
 using namespace std;
 
 class Terminal : public InputOutput {
-    
     int whiteHalfPoints = 0;
     int blackHalfPoints = 0;
     ostream &out;
@@ -35,7 +34,7 @@ class Terminal : public InputOutput {
         Coord getMove();
 
         // Announces which player's king is in check
-        void showCheck(const string &player) const;
+        void showCheck(const string &color) const;
 
         // Announces the winner and awards a point for checkmate
         void showCheckmate(const string &winner);
@@ -53,7 +52,8 @@ class Terminal : public InputOutput {
 
         void printPlayerMoveOp(const map<Piece *, vector<Coord>> &list) const;
 
-        Data getUserMove(const map<Piece *, vector<Coord>> &list) const;
+        Data getUserMove() const;
+
 };
 
 #endif

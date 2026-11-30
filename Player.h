@@ -15,6 +15,8 @@ using namespace std;
 class Player{
     public:
         virtual Data generateMove() = 0;
+        // checks if the king of the specified color is under check
+        bool IsCheck(Board &board, const string &color, const Data *move = nullptr);
 };
 
 class HumanPlayer : public Player{
@@ -25,12 +27,11 @@ class HumanPlayer : public Player{
     vector<vector<Tile>> board;
 
     map<Piece *, vector<Coord>> list;
-    int adjmap[CONST::XSIZE][CONST::YSIZE];
 
     void extractPieces(map<Piece *, vector<Coord>> list, int startIndex);
 
     public:
-        HumanPlayer(string color, Terminal t, Board &b);
+        HumanPlayer(string color, Terminal &t, Board &b);
         virtual Data generateMove();
         string getName();
         void setName(string name);
@@ -47,8 +48,6 @@ class ComputerPlayer : public Player{
     // checks if there is an enemy peice at the final coord 
     // that could be captured
     bool checkIfCapture(Board &board, const Coord &coordinate);
-    // checks if the king of the specified color is under check
-    bool IsCheck(Board &board, string &color, const Data *move = nullptr);
 
     bool checkAvoidCapture(Board &board, const Data &move);
 

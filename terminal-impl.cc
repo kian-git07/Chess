@@ -115,6 +115,14 @@ void Terminal::printPlayerMoveOp(const map<Piece *, vector<Coord>> &list) const
     out << os.str();
 }
 
-Data Terminal::getUserMove(const map<Piece *, vector<Coord>> &list) const
+// The move input should be Coordinate->Coordinate
+// Ex. A2->H2
+Data Terminal::getUserMove() const
 {
+    string move;
+    in >> move;
+
+    string from = move.substr(0, 2);
+    string to = move.substr(4);
+    return Data{Coord::compCoord(from), Coord::compCoord(to)};
 }

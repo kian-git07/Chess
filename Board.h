@@ -30,6 +30,6 @@ class Board {
 };
 
 std::ostream &operator<<(std::ostream &out, const Board b);
-std::istream &operator>>(std::istream &in, Board &b);
+//std::istream &operator>>(std::istream &in, Board &b);
 
 #endif

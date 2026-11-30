@@ -4,7 +4,6 @@
 #include "Constants.h"
 #include "Board.h"
 #include "Player.h"
-#include "terminal.h"
 #include <string>
 #include <iostream>
 #include <vector>
@@ -14,16 +13,16 @@ using namespace std;
 class Controller
 {
     string mode;
-    Board board;
+    Board b;
     ostream &out;
     istream &in;
 
     public:
-    Controller(int xsize = CONST::XSIZE, int ysize = CONST::YSIZE, ostream &out = cout, istream &in = cin);
+    Controller(Board &b, ostream &out = cout, istream &in = cin);
     void start(Player *p1, Player *p2);
-    bool gameOver(const vector<vector<Tile>> board) const;
-    void printBoard() const;
+    bool gameOver(Board &board, Player *p1, Player *p2) const;
     void setUp();
+    bool stalemate(Board &b, string color);
 };
 
 #endif

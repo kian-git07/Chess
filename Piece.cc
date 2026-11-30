@@ -5,6 +5,8 @@
 
 using namespace std;
 
+Piece::~Piece() {}
+
 Piece::Piece(string color, string type) : color{color}, id{type} {}
 
 bool Piece::movedDouble() const { return false; }
@@ -45,8 +47,7 @@ bool Piece::onBoard(Coord square, const Position &position)
 {
     int x = square.getX();
     int y = square.getY();
-    return x >= 0 && y >= 0 && static_cast<size_t>(x) < position.size()
-           && static_cast<size_t>(y) < position[x].size();
+    return x >= 0 && y >= 0 && static_cast<size_t>(x) < position.size() && static_cast<size_t>(y) < position[x].size();
 }
 
 // The endpoints must lie on the same rank, file, or diagonal.
@@ -151,8 +152,9 @@ vector<Coord> Piece::movesInDirections(const Piece *piece, const vector<vector<T
     return moves;
 }
 
- bool Piece::checkSquareAttacked(Coord square, const string &color, const vector<vector<Tile>> &board, const Data *move = nullptr){
+bool Piece::checkSquareAttacked(Coord square, const string &color, const vector<vector<Tile>> &board, const Data *move = nullptr){
     Position position = getPosition(board);
+
     if(move != nullptr){
         Coord from = move->getFrom();
         Coord to = move->getTo();
@@ -161,4 +163,5 @@ vector<Coord> Piece::movesInDirections(const Piece *piece, const vector<vector<T
 
         return isAttacked(square, color, position);
     }
- }
+    return false;
+}

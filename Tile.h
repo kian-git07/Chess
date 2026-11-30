@@ -6,8 +6,8 @@
 using namespace std;
 
 class Tile {
-    string name;
     string color;
+    string name;
     Piece *piece;
 
   public:

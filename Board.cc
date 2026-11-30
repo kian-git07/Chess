@@ -18,6 +18,7 @@ string Board::computeName(int x, int y)
     }
     ostringstream os;
     os << char('H' - x) << y + 1;
+    return os.str();
 }
 
 void Board::setPieces(vector<vector<Tile>> &board)
@@ -56,7 +57,7 @@ void Board::setPieces(vector<vector<Tile>> &board)
     }
 }
 
-Board::Board(int xsize = 8, int ysize = 8) : xsize{xsize}, ysize{ysize}
+Board::Board(int xsize, int ysize) : xsize{xsize}, ysize{ysize}
 {
     for (int i = 0; i < xsize; ++i)
     {
@@ -97,7 +98,8 @@ string Board::print() const
         for (int i = 0; i < xsize; ++i)
         {
             Piece *p = board[xIndex][yIndex].getPiece();
-            os << (p == nullptr ? " " : p->Sym());
+            string tileColor = board[xIndex][yIndex].getColor();
+            os << (p == nullptr ?  (tileColor == CONST::WHITE ? "\033[47m \033[0m" : " ") : p->Sym());
             ++yIndex;
         }
         os << "|" << endl;
@@ -117,10 +119,10 @@ vector<vector<Tile>> &Board::getBoard() { return board; }
 int Board::getXsize() const { return xsize; }
 int Board::getYsize() const { return ysize; }
 
-ostream &operator<<(ostream &out, const Board b) { out << b; }
-istream &operator>>(istream &in, Board board)
+ostream &operator<<(ostream &out, const Board b) 
 {
-
+    out << b;
+    return out;
 }
 
 void Board::move(const Data pos)

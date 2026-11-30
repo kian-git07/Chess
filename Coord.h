@@ -11,15 +11,18 @@ class Coord {
     static string invalidCoordMsg(int x, int y);
     public:
     Coord(int x, int y);
-    bool operator!=(Coord c) const;
-    int getX() const;
-    int getY() const;
-    void setX(int x);
-    void setY(int y);
+        bool operator!=(Coord c) const;
+        bool operator==(Coord c) const;
+        int getX() const;
+        int getY() const;
+        void setX(int x);
+        void setY(int y);
+
 
     // Computes the letter name for a given coordinate in the array
     static string compName(int x, int y);
     static string compName(Coord c);
+    static Coord compCoord(string move);
 };
 
 #endif
