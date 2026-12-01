@@ -94,8 +94,12 @@ Piece *findKing(const vector<vector<Tile>> board, string kingSym)
 {
     for (int i = 0; i < int(board.size()); ++i)
         for (int j = 0; j < int(board[i].size()); ++j)
-            if (board.at(i).at(j).getPiece()->Sym() == kingSym)
-                return board.at(i).at(j).getPiece();
+            {
+                const Piece *p = board.at(i).at(j).getPiece();
+                if (p == nullptr) continue;
+                if (p->Sym() == kingSym)
+                    return board.at(i).at(j).getPiece();
+            }
     return nullptr;
 }
 
