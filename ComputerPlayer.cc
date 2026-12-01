@@ -18,7 +18,7 @@ vector<Data> ComputerPlayer::getValidMoves(Board &board, const string &color){
     auto &Tile = board.getBoard();
     vector<Data> PossibleMoves;
     for(int row = 0; row < int(Tile.size()); row++){
-        for(int col = 0; col < int(Tile[col].size()); col++){
+        for(int col = 0; col < int(Tile[row].size()); col++){
             Piece *p = Tile[row][col].getPiece();
             
             if(p == nullptr){ continue; }
@@ -101,7 +101,7 @@ int ComputerPlayer::getMaxPossibleLoss(Board &board, const Data &move){
             }
             if(Piece::checkSquareAttacked(Pos, color, Tile, &move)){
                 int pieceLoss = getPieceValue(p);
-                if(pieceLoss < maxLoss){
+                if(pieceLoss > maxLoss){
                     maxLoss = pieceLoss;
                 }
             }
