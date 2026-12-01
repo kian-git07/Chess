@@ -36,11 +36,24 @@ vector<Coord> Pawn::generateValidMoves(Coord currLoc, const vector<vector<Tile>>
     const bool white = Color() == CONST::WHITE;
     const int x = currLoc.getX();
     const int y = currLoc.getY();
-    const int nextRank = y + (white ? -1 : 1);
+    const int direction = white ? -1 : 1;
+    const int nextRank = y + direction;
     if (x < 0 || x >= static_cast<int>(board.size())
         || nextRank < 0 || nextRank >= static_cast<int>(board[x].size())) return moves;
 
-    if (!board[x][nextRank].getPiece()) moves.push_back(Coord{x, nextRank});
+    if (!board[x][nextRank].getPiece())
+    {
+        moves.push_back(Coord{x, nextRank});
+
+        const int startRank = white ? 6 : 1;
+        const int doubleRank = nextRank + direction;
+        if (y == startRank && !hasMoved()
+            && doubleRank < static_cast<int>(board[x].size())
+            && !board[x][doubleRank].getPiece())
+        {
+            moves.push_back(Coord{x, doubleRank});
+        }
+    }
     const Coord enp = enpassant(x, y, white ? CONST::BLACK : CONST::WHITE, board);
     if (enp != Coord{-1, -1}) moves.push_back(enp);
     return moves;
