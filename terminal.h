@@ -50,7 +50,7 @@ class Terminal : public InputOutput {
 
         string getName() const;
 
-        void printPlayerMoveOp(const map<Piece *, vector<Coord>> &list) const;
+        void printPlayerMoveOp(vector<Data> validMoves, const vector<vector<Tile>> &board) const;
 
         Data getUserMove() const;
 

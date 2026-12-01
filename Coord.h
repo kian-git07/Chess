@@ -10,7 +10,7 @@ class Coord {
 
     static string invalidCoordMsg(int x, int y);
     public:
-    Coord(int x, int y);
+        Coord(int x, int y);
         bool operator!=(Coord c) const;
         bool operator==(Coord c) const;
         int getX() const;

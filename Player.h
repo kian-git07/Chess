@@ -19,16 +19,16 @@ class Player{
         bool IsCheck(Board &board, const string &color, const Data *move = nullptr);
 };
 
-class HumanPlayer : public Player{
+class HumanPlayer : public Player {
     string name;
     string color;
     Terminal t;
     Board &b;
     vector<vector<Tile>> board;
+    vector<Data> generateValidMoves() const;
+    //map<Piece *, vector<Coord>> list;
 
-    map<Piece *, vector<Coord>> list;
-
-    void extractPieces(map<Piece *, vector<Coord>> list, int startIndex);
+    //void extractPieces(map<Piece *, vector<Coord>> list, int startIndex);
 
     public:
         HumanPlayer(string color, Terminal &t, Board &b);

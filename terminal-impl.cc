@@ -104,15 +104,28 @@ string Terminal::getName() const
     return name;
 }
 
-void Terminal::printPlayerMoveOp(const map<Piece *, vector<Coord>> &list) const
+void Terminal::printPlayerMoveOp(vector<Data> validMoves, const vector<vector<Tile>> &board) const
 {
-    ostringstream os;
-    os << "The move options are: " << endl;
+    out << "Made past player move op print" << endl;
+    out << "Move options: " << endl;
 
-    for (const auto &[piece, options] : list)
-        for (const auto &coord : options)
-            os << "\t" << piece->Sym() << "->" << Coord::compName(coord) << endl;
-    out << os.str();
+
+    for (int i = 0; i < validMoves.size(); ++i)
+    {
+        // Note this piece should never be nullptr
+        Piece *p = board[validMoves[i].getFrom().getX()]
+                        [validMoves[i].getFrom().getY()]
+                            .getPiece();
+
+        if (p == nullptr)
+            throw "A valid piece was nullptr";
+
+        string sym = p->Sym();
+
+        out << "\t" << sym << ": " << Coord::compName(validMoves[i].getFrom())
+            << "->" << Coord::compName(validMoves[i].getTo());
+    }
+    out << endl;
 }
 
 // The move input should be Coordinate->Coordinate
