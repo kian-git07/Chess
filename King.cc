@@ -6,6 +6,8 @@ King::King(string color) : Piece{color, "king"}
     setSym(color == CONST::WHITE ? CONST::W_KING : CONST::B_KING);
 }
 
+King::~King() {}
+
 vector<Coord> King::generateValidMoves(const Piece *piece, const vector<vector<Tile>> &board) const
 {
     auto moves = movesInDirections(piece, board, {{1, 0}, {1, -1}, {0, -1}, {-1, -1},

@@ -59,9 +59,9 @@ vector<Data> HumanPlayer::generateValidMoves() const
 
     vector<Data> validMoves;
     
-    for (int i = 0; i < board.size(); ++i)
+    for (int i = 0; i < int(board.size()); ++i)
     {
-        for (int j = 0; j < board[i].size(); ++j)
+        for (int j = 0; j < int(board[i].size()); ++j)
         {
             if (board[i][j].getPiece() == nullptr)
                 continue;
@@ -73,7 +73,7 @@ vector<Data> HumanPlayer::generateValidMoves() const
 
             vector<Coord> moves = p->generateValidMoves(p, board);
 
-            for (int k = 0; k < moves.size(); ++k)
+            for (int k = 0; k < int(moves.size()); ++k)
                 validMoves.push_back(Data{Coord{i, j}, moves[k]});
         }
     }

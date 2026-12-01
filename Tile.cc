@@ -3,7 +3,7 @@
 #include <string>
 #include <iostream>
 
-Tile::Tile(string color, string name, Piece *piece) : piece{piece}, color{color}, name{name}
+Tile::Tile(string color, string name, Piece *piece) : color{color}, name{name}, piece {piece}
 {}
 
 Piece *Tile::getPiece() const { return piece; }

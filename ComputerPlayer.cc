@@ -84,7 +84,7 @@ int ComputerPlayer::getMaxPossibleLoss(Board &board, const Data &move){
     int maxLoss = 0;
 
     for(int i = 0; i < int(Tile.size()); i++){
-        for(int j = 0; j<Tile[i].size(); j++){
+        for(int j = 0; j<int(Tile[i].size()); j++){
 
             Piece *p = Tile[i][j].getPiece();
 
@@ -134,7 +134,7 @@ Data ComputerPlayer::genL2(Board &board){
     vector<Data> PossibleMoves = getValidMoves(board, color);
     vector<Data> preferredMoves;
     string oppColor = (color == CONST::WHITE) ? CONST::BLACK : CONST::WHITE;    
-    for(int i = 0; i < PossibleMoves.size(); i++){
+    for(int i = 0; i < int(PossibleMoves.size()); i++){
         if(checkIfCapture(board, PossibleMoves[i].getTo()) || IsCheck(board, oppColor, &PossibleMoves[i])){
             preferredMoves.push_back(PossibleMoves[i]);
         }
@@ -149,7 +149,7 @@ Data ComputerPlayer::genL3(Board &board){
     vector<Data> PossibleMoves = getValidMoves(board, color);
     vector<Data> preferredMoves;
     string oppColor = (color == CONST::WHITE) ? CONST::BLACK : CONST::WHITE;
-    for(int i = 0; i < PossibleMoves.size(); i++){
+    for(int i = 0; i < int(PossibleMoves.size()); i++){
         if(checkIfCapture(board, PossibleMoves[i].getTo()) || IsCheck(board, oppColor, &PossibleMoves[i]) || checkAvoidCapture(board, PossibleMoves[i])){
             preferredMoves.push_back(PossibleMoves[i]);
         }
@@ -164,7 +164,7 @@ Data ComputerPlayer::genL4(Board &board){
     vector<Data> PossibleMoves = getValidMoves(board, color);
     vector<Data> PrefferedMoves;
     auto bestScore = -10000;
-    for(int i = 0; i < PossibleMoves.size(); i++){
+    for(int i = 0; i < int(PossibleMoves.size()); i++){
         int score = evaluateMove(board, PossibleMoves[i]);
 
         if(score > bestScore){

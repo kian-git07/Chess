@@ -7,6 +7,8 @@ Pawn::Pawn(string color, string symbol) : Piece{color, "pawn"}
     setSym(symbol);
 }
 
+Pawn::~Pawn() {}
+
 bool Pawn::movedDouble() const { return duble; }
 void Pawn::finishedDouble() { duble = true; }
 

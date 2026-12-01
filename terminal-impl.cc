@@ -110,7 +110,7 @@ void Terminal::printPlayerMoveOp(const vector<Data> validMoves, const vector<vec
     out << "Move options: " << endl;
 
 
-    for (int i = 0; i < validMoves.size(); ++i)
+    for (int i = 0; i < int(validMoves.size()); ++i)
     {
         // Note this piece should never be nullptr
         Piece *p = board[validMoves[i].getFrom().getX()]
