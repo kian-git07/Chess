@@ -30,7 +30,7 @@ Data::Data(Coord from, Coord to, char promotion) :
 // Writes a square stored as zero-based file and rank indices.
 static void writeSquare(ostream &out, Coord square) {
     out << static_cast<char>('a' + square.getX())
-        << static_cast<char>('1' + square.getY());
+        << static_cast<char>('8' - square.getY());
 }
 
 Coord Data::getTo() { return to; }

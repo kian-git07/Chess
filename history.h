@@ -27,6 +27,9 @@ class History {
         // Saves to the first unused gameN.txt and clears both queues on success
         bool writeLocal();
 
+        // Saves to the first unused gameN.txt and reports its name on success
+        bool writeNextGame(string &savedFileName);
+
         // Saves moves to the named file, clearing both queues on success and preserving them on failure
         bool writeLocal(const string &fileName);
 };

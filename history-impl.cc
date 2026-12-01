@@ -62,12 +62,19 @@ vector<Data> History::movesNewestFirst() const {
 }
 
 bool History::writeLocal() {
+    string fileName;
+    return writeNextGame(fileName);
+}
+
+bool History::writeNextGame(string &savedFileName) {
     for (unsigned int game = 1; game != 0; ++game) {
-        const string fileName = "game" + to_string(game) + ".txt";
+        string fileName = "game" + to_string(game) + ".txt";
         error_code error;
         const auto status = filesystem::symlink_status(fileName, error);
         if (status.type() == filesystem::file_type::not_found) {
-            return writeLocal(fileName);
+            if (!writeLocal(fileName)) return false;
+            savedFileName.swap(fileName);
+            return true;
         }
         if (error) return false;
     }

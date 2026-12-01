@@ -7,6 +7,8 @@
 #include "Player.h"
 #include "terminal.h"
 #include "data.h"
+#include "history.h"
+#include "InputOutput.h"
 
 using namespace std;
 
@@ -15,9 +17,11 @@ Controller::Controller(Board &b, ostream &out, istream &in) : b{b}, out{out}, in
 
 void Controller::start(Player *p1, Player *p2)
 {
-    Terminal t{cout, cin};
+    Terminal t{out, in};
+    History history;
 
     bool alternator = true;
+    bool gameFinished = false;
 
     string command = "";
     out << "The game has started!" << endl;
@@ -26,16 +30,55 @@ void Controller::start(Player *p1, Player *p2)
         out << b;
         out << "Enter command: ";
 
-        in >> command;
+        if (!(in >> command)) break;
+
+        if (gameFinished && (command == "m" || command == "resign"))
+        {
+            out << "The game has ended." << endl;
+            continue;
+        }
 
         if (command == "resign")
         {
-            t.showResignation(alternator ? CONST::WHITE : CONST::BLACK);
+            t.showResignation(alternator ? "White" : "Black");
             t.showFinalScore();
-            break;
+            gameFinished = true;
+            continue;
         }
 
         if (command == "quit") break;
+
+        if (command == "history")
+        {
+            const auto moves = history.movesNewestFirst();
+            if (moves.empty()) out << "No moves recorded." << endl;
+            for (const Data &move : moves) out << move << '\n';
+            continue;
+        }
+
+        if (command == "save")
+        {
+            string fileName;
+            if (history.writeNextGame(fileName)) out << "Game saved to " << fileName << '.' << endl;
+            else out << "Could not save game." << endl;
+            continue;
+        }
+
+        if (command == "load")
+        {
+            string fileName;
+            if (!(in >> fileName)) break;
+            try
+            {
+                const Queue moves = InputOutput::readMoves(fileName);
+                for (const Data &move : moves) out << move << '\n';
+            }
+            catch (const char *message)
+            {
+                out << message << endl;
+            }
+            continue;
+        }
 
         if (command == "m")
         {
@@ -46,28 +89,31 @@ void Controller::start(Player *p1, Player *p2)
             Data move = alternator ? p1->generateMove() : p2->generateMove();
             //cout << "Move: " << move.getFrom() << move.getTo() << endl;
             b.move(move); // Make the move on the board
-            //cout << "Made past move" << endl;
-            string color = alternator ? CONST::WHITE : CONST::BLACK;
+            const string playerColor = alternator ? "White" : "Black";
+            history.recordMove(move, playerColor);
 
             if (alternator ? p2->IsCheck(b, CONST::BLACK) : p1->IsCheck(b, CONST::WHITE))
             {
                 //cout << "made into check functions" << endl;
-                t.showCheck(alternator ? CONST::BLACK : CONST::WHITE);
+                t.showCheck(alternator ? "Black" : "White");
                 //cout << "Made past show check" << endl;
             }
             //cout << "Made past check check" << endl;
 
             if (gameOver(b, p1, p2))
             {
-                t.showCheckmate(alternator ? CONST::WHITE : CONST::BLACK);
+                t.showCheckmate(playerColor);
                 t.showFinalScore();
-                break;
+                gameFinished = true;
+                continue;
             }
             //cout << "Made past gameOver check" << endl;
             if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
             {
                 t.showStalemate();
                 t.showFinalScore();
+                gameFinished = true;
+                continue;
             }
 
             //cout << "Made past Stalemate check" << endl;
