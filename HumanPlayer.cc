@@ -88,7 +88,7 @@ Data HumanPlayer::generateMove()
     vector<Data> validMoves = generateValidMoves();
     
     // Prints the valid moves for the player
-    t.printPlayerMoveOp(validMoves, board);
+    t.printPlayerMoveOp(validMoves, b.getBoard());
 
     Data playerMove = t.getUserMove(validMoves);
     cout << "Made past recording user move input" << endl;

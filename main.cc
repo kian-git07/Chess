@@ -13,32 +13,31 @@ int main()
     //cin >> size;
     //cin.ignore();
 
-    cout << "Before board" << endl;
+    //cout << "Before board" << endl;
     Board b{size, size};
-    cout << "After board" << endl;
+    //cout << "After board" << endl;
 
     string line;
     cout << "Game type?";
-    //getline(cin, line); // TODO: THIS NEED TO BE UNCOMMENTED
-    /*
+    getline(cin, line); // TODO: THIS NEED TO BE UNCOMMENTED
+    
     istringstream is{line};
     string player1, player2;
     int level;
 
     is >> player1;
-    is >> player2;
-    level = int(player2[player2.length() - 1]);
-    */
+    is >> player2;    
 
     unique_ptr<Player> p1;
     unique_ptr<Player> p2;
 
+    //cout << "Made here" << endl;
     Controller ct{b, cout, cin};
 
-    //cout << "player1 : player2 " << player1 << " : " << player2 << endl;
-    string player1 = "human";
-    string player2 = "human";
-    int level = 1;
+    cout << "player1 : player2 " << player1 << " : " << player2 << endl;
+    //string player1 = "human";
+    //string player2 = "computer";
+    //int level = 1;
 
     if (player1 == "human")
     {
@@ -47,6 +46,7 @@ int main()
     } else
     {
         cout << "p1 is computer" << endl;
+        level = stoi(player1.substr(player1.length() - 1));
         p1 = make_unique<ComputerPlayer>(level, CONST::WHITE, b);
     }
 
@@ -57,6 +57,7 @@ int main()
     } else 
     {
         cout << "p2 is computer" << endl;
+        level = stoi(player2.substr(player2.length() - 1));
         p2 = make_unique<ComputerPlayer>(level , CONST::BLACK, b);
     }
 
