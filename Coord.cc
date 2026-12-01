@@ -42,10 +42,18 @@ string Coord::compName(int x, int y)
 }
 
 string Coord::compName(Coord c) { return compName(c.getX(), c.getY()); }
+
 Coord Coord::compCoord(string move)
 {
+    cout << "x: " << move[0] << " y: " << move[1] << endl;
     int x = move[0] - 'A';
-    int y = 8 - move[1];
+    int y = 7 - (move[1] - '1');
 
     return Coord{x, y};
+}
+
+ostream &operator<<(ostream &out, Coord c)
+{
+    out << "(" << c.getX() << ", " << c.getY() << ")";
+    return out;
 }

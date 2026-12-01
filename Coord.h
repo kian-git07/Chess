@@ -23,6 +23,8 @@ class Coord {
     static string compName(int x, int y);
     static string compName(Coord c);
     static Coord compCoord(string move);
+
+    friend ostream &operator<<(ostream &out, Coord c);
 };
 
 #endif
