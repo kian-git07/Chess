@@ -104,7 +104,7 @@ string Terminal::getName() const
     return name;
 }
 
-void Terminal::printPlayerMoveOp(vector<Data> validMoves, const vector<vector<Tile>> &board) const
+void Terminal::printPlayerMoveOp(const vector<Data> validMoves, const vector<vector<Tile>> &board) const
 {
     out << "Made past player move op print" << endl;
     out << "Move options: " << endl;
@@ -128,14 +128,43 @@ void Terminal::printPlayerMoveOp(vector<Data> validMoves, const vector<vector<Ti
     out << endl;
 }
 
+Data Terminal::extractMove(const string input) const
+{
+    string from, to = "";
+
+    try {
+        from = input.substr(0, 2);
+        to = input.substr(4);
+    } catch (...)
+    {
+        return Data{Coord{-1, -1}, Coord{-1, -1}};
+    }
+    return Data{Coord::compCoord(from), Coord::compCoord(to)};
+}
+
+bool Terminal::invalidMove(const Data move, const vector<Data> validMoves) const
+{
+    for (int i = 0; i < int(validMoves.size()); ++i)
+        if (validMoves.at(i) == move)
+            return false;
+    return true;
+}
+
 // The move input should be Coordinate->Coordinate
 // Ex. A2->H2
-Data Terminal::getUserMove() const
+Data Terminal::getUserMove(const vector<Data> validMoves) const
 {
-    string move;
-    in >> move;
+    string input;
+    in >> input;
+    Data move = extractMove(input);
 
-    string from = move.substr(0, 2);
-    string to = move.substr(4);
-    return Data{Coord::compCoord(from), Coord::compCoord(to)};
+    while (invalidMove(move, validMoves))
+    {
+        out << "The move you inputed was not valid!" << endl;
+        out << "Please try again" << endl;
+        out << "Enter: ";
+        in >> input;
+        move = extractMove(input);
+    }
+    return move;
 }

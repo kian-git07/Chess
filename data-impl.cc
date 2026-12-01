@@ -34,8 +34,11 @@ static void writeSquare(ostream &out, Coord square) {
 }
 
 Coord Data::getTo() { return to; }
-
 Coord Data::getFrom() { return from; }
+Coord Data::getTo() const { return to; }
+Coord Data::getFrom() const { return from; }
+
+bool Data::operator==(const Data &d) const { return (from == d.getFrom() && to == d.getTo()); }
 
 ostream &operator<<(ostream &out, const Data &move) {
     out << "move ";
@@ -45,6 +48,3 @@ ostream &operator<<(ostream &out, const Data &move) {
     if (move.promotion != '\0') out << ' ' << move.promotion;
     return out;
 }
-
-Coord Data::getFrom() const { return from; }
-Coord Data::getTo() const { return to; }

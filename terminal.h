@@ -21,38 +21,42 @@ class Terminal : public InputOutput {
     void awardWin(const string &winner);
 
     void showModes() const;
+    Data extractMove(const string input) const;
+    bool invalidMove(const Data move, const vector<Data> validMoves) const;
 
-    public:
-        Terminal(ostream &out, istream &in);
-        // Displays the current board in the terminal
-        void display(const Board &board) override;
+  public:
+    Terminal(ostream &out, istream &in);
+    // Displays the current board in the terminal
+    void display(const Board &board) override;
 
-        // Displays rank indexed pieces, with rank 1 at index 0 and file a at index 0
-        void display(const char pieces[8][8]) const;
+    // Displays rank indexed pieces, with rank 1 at index 0 and file a at index
+    // 0
+    void display(const char pieces[8][8]) const;
 
-        // Reads one coordinate from the terminal
-        Coord getMove();
+    // Reads one coordinate from the terminal
+    Coord getMove();
 
-        // Announces which player's king is in check
-        void showCheck(const string &color) const;
+    // Announces which player's king is in check
+    void showCheck(const string &color) const;
 
-        // Announces the winner and awards a point for checkmate
-        void showCheckmate(const string &winner);
+    // Announces the winner and awards a point for checkmate
+    void showCheckmate(const string &winner);
 
-        // Announces stalemate and awards half a point to each player
-        void showStalemate();
+    // Announces stalemate and awards half a point to each player
+    void showStalemate();
 
-        // Announces and awards a point to the player who did not resign
-        void showResignation(const string &resigned);
+    // Announces and awards a point to the player who did not resign
+    void showResignation(const string &resigned);
 
-        // Prints the accumulated score for both players
-        void showFinalScore() const;
+    // Prints the accumulated score for both players
+    void showFinalScore() const;
 
-        string getName() const;
+    string getName() const;
 
-        void printPlayerMoveOp(vector<Data> validMoves, const vector<vector<Tile>> &board) const;
+    void printPlayerMoveOp(const vector<Data> validMoves,
+                           const vector<vector<Tile>> &board) const;
 
-        Data getUserMove() const;
+    Data getUserMove(const vector<Data> validMoves) const;
 
 };
 

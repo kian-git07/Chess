@@ -14,12 +14,9 @@ string Coord::invalidCoordMsg(int x, int y)
 Coord::Coord(int x, int y) : x{x}, y{y}
 {}
 
-bool Coord::operator!=(Coord c) const
-{
-    return x != c.getX() || y != c.getY();
-}
+bool Coord::operator!=(Coord c) const { return !(*this == c); }
 
-bool Coord::operator==(Coord c) const { return !(*this != c); }
+bool Coord::operator==(Coord c) const { return x == c.getX() && y == c.getY(); }
 
 int Coord::getX() const { return x; }
 int Coord::getY() const { return y; }
