@@ -13,7 +13,7 @@ using namespace std;
 class Controller
 {
     string mode;
-    Board b;
+    Board &b;
     ostream &out;
     istream &in;
 
