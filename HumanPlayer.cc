@@ -16,39 +16,44 @@ void HumanPlayer::extractPieces(map<Piece *, vector<Coord>> list, int startIndex
     {
         for (int j = startIndex; j < startIndex + 2; j++)
         {
-            cout << "(i, j) : " << "(" << i << ", " << j << ")" << endl;
             Piece *p = board.at(i).at(j).getPiece();
+            cout << "Got peice: " << p << endl;
             if (p == nullptr) continue;
-            cout << "board piece: " << board.at(i).at(j).getPiece()->Sym() << endl;
             list[p] = board.at(i).at(j).getPiece()->generateValidMoves(p, board);
-            cout << "made past generate moves call" << endl;
+
+            cout << "Moves gereated: " << endl;
+            for (int k = 0; k < list[p].size(); ++k)
+            {
+                cout << "\t" << list[p][k] << endl;
+            }
         }
     }
+    cout << "Finished extracting the pieces" << endl;
 }
 
 HumanPlayer::HumanPlayer(string color, Terminal &t, Board &b) : 
                             color{color}, t{t}, b{b}, board{b.getBoard()}
 { 
     name = t.getName(); 
-    cout << "made before extraction" << endl;
+    //cout << "made before extraction" << endl;
     if (color == CONST::WHITE)
     {
-        cout << "Made into white extract" << endl;
+        //cout << "Made into white extract" << endl;
         extractPieces(list, 6);
     }
     else
     {
-        cout << "made into black extract" << endl;
+        //cout << "made into black extract" << endl;
         extractPieces(list, 0);
     }
-    cout << "made past extraction" << endl;
+    //cout << "made past extraction" << endl;
 }
 
 Data HumanPlayer::generateMove()
 {
     cout << "Made to generate move" << endl;
-    //t.printPlayerMoveOp(list);
-    //cout << "Made past player move op print" << endl;
+    t.printPlayerMoveOp(list);
+    cout << "Made past player move op print" << endl;
     Data playerMove = t.getUserMove();
     cout << "Made past recording user move input" << endl;
     return playerMove;

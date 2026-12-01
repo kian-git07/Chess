@@ -17,15 +17,15 @@ ComputerPlayer::ComputerPlayer(int level, string color, Board &b) : level{level}
 vector<Data> ComputerPlayer::getValidMoves(Board &board, const string &color){
     auto &Tile = board.getBoard();
     vector<Data> PossibleMoves;
-    for(int row = 0; row < Tile.size(); row++){
-        for(int col = 0; col < Tile[col].size(); col++){
+    for(int row = 0; row < int(Tile.size()); row++){
+        for(int col = 0; col < int(Tile[col].size()); col++){
             Piece *p = Tile[row][col].getPiece();
             
             if(p == nullptr){ continue; }
             if(p->Color() != color){ continue; }
             
             vector<Coord> moves = p->generateValidMoves(p, Tile);
-            for(int i=0; i<moves.size(); i++){
+            for(int i=0; i< int(moves.size()); i++){
                 PossibleMoves.push_back(Data{Coord{row, col}, moves[i]});
             }
         }
@@ -83,7 +83,7 @@ int ComputerPlayer::getMaxPossibleLoss(Board &board, const Data &move){
     auto &Tile = board.getBoard();
     int maxLoss = 0;
 
-    for(int i = 0; i < Tile.size(); i++){
+    for(int i = 0; i < int(Tile.size()); i++){
         for(int j = 0; j<Tile[i].size(); j++){
 
             Piece *p = Tile[i][j].getPiece();

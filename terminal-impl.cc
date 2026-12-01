@@ -31,15 +31,15 @@ static string colorName(const string &color) {
 }
 
 // Writes a whole or half-point score without trailing zeros.
-static void writeScore(int halfPoints) {
-    cout << halfPoints / 2;
+static void writeScore(int halfPoints, ostream &out) {
+    out << halfPoints / 2;
     if (halfPoints % 2 != 0) cout << ".5";
-    cout << '\n';
+    out << '\n';
 }
 
 void Terminal::display(const char pieces[8][8]) const {
     for (int rank = 8; rank > 0; --rank) {
-        cout << rank << ' ';
+        out << rank << ' ';
 
         for (int file = 0; file < 8; ++file) {
             char piece = pieces[rank - 1][file];
@@ -47,15 +47,15 @@ void Terminal::display(const char pieces[8][8]) const {
             if (piece == ' ' || piece == '\0') {
                 piece = (file + rank) % 2 == 0 ? ' ' : '_';
             }
-            cout << piece;
+            out << piece;
         }
-        cout << '\n';
+        out << '\n';
     }
-    cout << "\n  abcdefgh\n";
+    out << "\n  abcdefgh\n";
 }
 
 void Terminal::showCheck(const string &player) const {
-    cout << colorName(player) << " is in check.\n";
+    out << colorName(player) << " is in check.\n";
 }
 
 void Terminal::showCheckmate(const string &winner) {
@@ -67,20 +67,20 @@ void Terminal::showCheckmate(const string &winner) {
 void Terminal::showStalemate() {
     ++whiteHalfPoints;
     ++blackHalfPoints;
-    cout << "Stalemate!\n";
+    out << "Stalemate!\n";
 }
 
 void Terminal::showResignation(const string &resigned) {
     const string winner = colorName(resigned) == "White" ? "Black" : "White";
     awardWin(winner);
-    cout << winner << " wins!\n";
+    out << winner << " wins!\n";
 }
 
 void Terminal::showFinalScore() const {
-    cout << "Final Score:\nWhite: ";
-    writeScore(whiteHalfPoints);
-    cout << "Black: ";
-    writeScore(blackHalfPoints);
+    out << "Final Score:\nWhite: ";
+    writeScore(whiteHalfPoints, out);
+    out << "Black: ";
+    writeScore(blackHalfPoints, out);
 }
 
 void Terminal::awardWin(const string &winner) {

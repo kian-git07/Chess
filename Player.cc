@@ -8,10 +8,10 @@ bool Player::IsCheck(Board &board, const string &color, const Data *move){
     auto &Tile = board.getBoard();
     string kingSym = (color == CONST::WHITE) ? CONST::W_KING : CONST::B_KING;
 
-    for (int i = 0; i < Tile.size(); ++i){
-        for (int j = 0; j < Tile[i].size(); ++j){
+    for (int i = 0; i < int(Tile.size()); ++i){
+        for (int j = 0; j < int(Tile[i].size()); ++j){
             Piece *p = Tile[i][j].getPiece();
-            cout << "made past tile index" << endl;
+            //cout << "made past tile index" << endl;
             if (p == nullptr){ continue; }
 
             if (p->Sym() == kingSym){
@@ -19,10 +19,11 @@ bool Player::IsCheck(Board &board, const string &color, const Data *move){
                 if (move != nullptr && kingPos == move->getFrom()) {
                     kingPos = move->getTo();
                 }
-                cout << "made past king pos check" << endl;
+                cout << "Returning checkSqureAttacked" << endl;
                 return Piece::checkSquareAttacked(kingPos, color, Tile, move);
             }
         }
     }
+    cout << "Made out of isCheck with false" << endl;
     return false;
 }

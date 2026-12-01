@@ -43,20 +43,19 @@ void Controller::start(Player *p1, Player *p2)
 
             cout << "p1: " << p1 << endl;
             cout << "p2: " << p2 << endl;
-
             Data move = alternator ? p1->generateMove() : p2->generateMove();
-            cout << "Move: " << move.getFrom() << move.getTo() << endl;
+            //cout << "Move: " << move.getFrom() << move.getTo() << endl;
             b.move(move); // Make the move on the board
-            cout << "Made past move" << endl;
+            //cout << "Made past move" << endl;
             string color = alternator ? CONST::WHITE : CONST::BLACK;
 
             if (alternator ? p2->IsCheck(b, CONST::BLACK) : p1->IsCheck(b, CONST::WHITE))
             {
-                cout << "made into check functions" << endl;
+                //cout << "made into check functions" << endl;
                 t.showCheck(alternator ? CONST::BLACK : CONST::WHITE);
-                cout << "Made past show check" << endl;
+                //cout << "Made past show check" << endl;
             }
-            cout << "Made past check check" << endl;
+            //cout << "Made past check check" << endl;
 
             if (gameOver(b, p1, p2))
             {
@@ -64,14 +63,14 @@ void Controller::start(Player *p1, Player *p2)
                 t.showFinalScore();
                 break;
             }
-            cout << "Made past gameOver check" << endl;
+            //cout << "Made past gameOver check" << endl;
             if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
             {
                 t.showStalemate();
                 t.showFinalScore();
             }
 
-            cout << "Made past Stalemate check" << endl;
+            //cout << "Made past Stalemate check" << endl;
             alternator = !alternator;
         }
    }

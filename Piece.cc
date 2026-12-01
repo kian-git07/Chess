@@ -72,27 +72,26 @@ bool Piece::clearPath(Coord from, Coord to, const Position &position)
 bool Piece::isAttacked(Coord square, const string &color, const Position &position)
 {
     if (!onBoard(square, position)) return false;
-    cout << "Made past onboard" << endl;
     for (int x = 0; x < static_cast<int>(position.size()); ++x)
     {
         for (int y = 0; y < static_cast<int>(position[x].size()); ++y)
         {
             const Piece *attacker = position[x][y];
-            cout << "Got peice (x, y)" << "(" << x << ", " << y << ")" << endl;
-            cout << "atk : " << attacker << endl;
+            //cout << "Got peice (x, y) " << "(" << x << ", " << y << ")" << endl;
+            //cout << "atk : " << attacker << endl;
 
             if (attacker != nullptr)
             {
-                cout << "Attacker is not nullptr" << endl;
-                cout << "Color: " << attacker->Color();
+                //cout << "Attacker is not nullptr" << endl;
+                //cout << "Color: " << attacker->Color();
             }
 
             if (attacker == nullptr || attacker->Color() == color)
             {
-                cout << "atk: " << attacker << endl;
+                //cout << "atk: " << attacker << endl;
                 continue;
             }
-            cout << "Piece is valid" << endl;
+            //cout << "Piece is valid" << endl;
             int dx = square.getX() - x;
             int dy = square.getY() - y;
             int horizontal = abs(dx);
@@ -108,7 +107,7 @@ bool Piece::isAttacked(Coord square, const string &color, const Position &positi
                 if (horizontal == 1 && dy == forward) return true;
             }
 
-            cout << "Made past first set of checks" << endl;
+            //cout << "Made past first set of checks" << endl;
 
             bool straight = dx == 0 || dy == 0;
             bool diagonal = horizontal == vertical;
@@ -116,10 +115,10 @@ bool Piece::isAttacked(Coord square, const string &color, const Position &positi
                  || (diagonal && (type == "bishop" || type == "queen")))
                 && clearPath(Coord{x, y}, square, position))
             {
-                cout << "Made into clearPath check" << endl;
+                //cout << "Made into clearPath check" << endl;
                 return true;
             }
-            cout << "made past second set of checks" << endl;
+            //cout << "made past second set of checks" << endl;
         }
     }
     return false;

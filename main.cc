@@ -33,7 +33,6 @@ int main()
     unique_ptr<Player> p1;
     unique_ptr<Player> p2;
 
-    cout << "Made here" << endl;
     Controller ct{b, cout, cin};
 
     //cout << "player1 : player2 " << player1 << " : " << player2 << endl;
