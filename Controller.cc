@@ -20,8 +20,12 @@ void Controller::start(Player *p1, Player *p2)
     bool alternator = false;
 
     string command = "";
+    out << "The game has started!" << endl;
     while (true)
     {
+        out << b;
+        out << "Enter command: ";
+
         in >> command;
 
         if (command == "resign")
@@ -33,27 +37,33 @@ void Controller::start(Player *p1, Player *p2)
 
         if (command == "quit") break;
 
-        Data move = alternator ? p1->generateMove() : p2->generateMove();
-        b.move(move); // Make the move on the board
-        string color = alternator ? CONST::WHITE : CONST::BLACK;
-
-        if (alternator ? p2->IsCheck(b, CONST::BLACK) : p1->IsCheck(b, CONST::WHITE))
-            t.showCheck(alternator ? CONST::BLACK : CONST::WHITE);
-
-        if (gameOver(b, p1, p2))
+        if (command == "m")
         {
-            t.showCheckmate(alternator ? CONST::WHITE : CONST::BLACK);
-            t.showFinalScore();
-            break;
-        }
+            cout << "Read m command" << endl;
+            Data move = alternator ? p1->generateMove() : p2->generateMove();
+            cout << "Move: " << move << endl;
+            b.move(move); // Make the move on the board
+            cout << "Made past move" << endl;
+            string color = alternator ? CONST::WHITE : CONST::BLACK;
 
-        if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
-        {
-            t.showStalemate();
-            t.showFinalScore();
+            if (alternator ? p2->IsCheck(b, CONST::BLACK) : p1->IsCheck(b, CONST::WHITE))
+                t.showCheck(alternator ? CONST::BLACK : CONST::WHITE);
+
+            if (gameOver(b, p1, p2))
+            {
+                t.showCheckmate(alternator ? CONST::WHITE : CONST::BLACK);
+                t.showFinalScore();
+                break;
+            }
+
+            if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
+            {
+                t.showStalemate();
+                t.showFinalScore();
+            }
+            alternator = !alternator;
         }
-        alternator = !alternator;
-    }
+   }
 }
 
 bool Controller::stalemate(Board &b, string color)

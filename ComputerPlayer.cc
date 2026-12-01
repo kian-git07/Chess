@@ -94,7 +94,7 @@ Data ComputerPlayer::genL3(Board &board){
 }
 
 Data ComputerPlayer::generateMove(){
-    if(level == 1){
+    if(level == 1) {
         return genL1(b);
     }
     else if(level ==2){

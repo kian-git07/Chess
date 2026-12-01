@@ -1,4 +1,4 @@
-#include <iostream>
+//#include <iostream>
 #include <string>
 #include <vector>
 #include "Board.h"
@@ -12,12 +12,16 @@
 // Graphs
 void HumanPlayer::extractPieces(map<Piece *, vector<Coord>> list, int startIndex)
 {
-    for (int i = startIndex; i < startIndex + 2; ++i)
+    for (int i = 0; i < CONST::XSIZE; ++i)
     {
-        for (int j = 0; j < CONST::YSIZE; j++)
+        for (int j = startIndex; j < startIndex + 2; j++)
         {
+            cout << "(i, j) : " << "(" << i << ", " << j << ")" << endl;
             Piece *p = board.at(i).at(j).getPiece();
+            if (p == nullptr) continue;
+            cout << "board piece: " << board.at(i).at(j).getPiece()->Sym() << endl;
             list[p] = board.at(i).at(j).getPiece()->generateValidMoves(p, board);
+            cout << "made past generate moves call" << endl;
         }
     }
 }
@@ -26,11 +30,18 @@ HumanPlayer::HumanPlayer(string color, Terminal &t, Board &b) :
                             color{color}, t{t}, b{b}, board{b.getBoard()}
 { 
     name = t.getName(); 
+    cout << "made before extraction" << endl;
     if (color == CONST::WHITE)
+    {
+        cout << "Made into white extract" << endl;
         extractPieces(list, 6);
+    }
     else
+    {
+        cout << "made into black extract" << endl;
         extractPieces(list, 0);
-    
+    }
+    cout << "made past extraction" << endl;
 }
 
 Data HumanPlayer::generateMove()

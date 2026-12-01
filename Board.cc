@@ -8,7 +8,7 @@
 
 using namespace std;
 
-string Board::computeColor(int x, int y) { return ((x + y) % 2 == 0) ? "w" : "b"; }
+string Board::computeColor(int x, int y) { return ((x + y) % 2 == 0) ? CONST::WHITE : CONST::BLACK; }
 string Board::computeName(int x, int y) 
 {
     if (x < 0 || y < 0 || x > xsize || y > ysize)
@@ -63,7 +63,7 @@ Board::Board(int xsize, int ysize) : xsize{xsize}, ysize{ysize}
     {
         board.push_back(vector<Tile>());
         for (int j = 0; j < ysize; ++j)
-            board.at(j).push_back(Tile(computeName(i, j), computeColor(i, j), nullptr));
+            board.at(i).push_back(Tile(computeColor(i, j), computeName(i, j), nullptr));
     }
     setPieces(board);
 }
@@ -86,12 +86,13 @@ string line(int len)
 string Board::print() const
 {
     ostringstream os;
-    string box = "|  ";
+    string box = "| ";
     string numOffset = "  ";
 
     int xIndex = 0;
     int yIndex = 0;
 
+    os << numOffset << line(xsize);
     for (int num = ysize; num > 0; --num)
     {
         os << num << " ";
@@ -99,12 +100,17 @@ string Board::print() const
         {
             Piece *p = board[xIndex][yIndex].getPiece();
             string tileColor = board[xIndex][yIndex].getColor();
-            os << (p == nullptr ?  (tileColor == CONST::WHITE ? "\033[47m \033[0m" : " ") : p->Sym());
-            ++yIndex;
+
+            os << box;
+            //os << (p == nullptr ? " " : p->Sym());
+            os << (p == nullptr ?  (tileColor == CONST::WHITE ? "@" : " ") : p->Sym());
+            os << " ";
+            ++xIndex;
         }
         os << "|" << endl;
         os << numOffset << line(xsize);
-        ++xIndex;
+        ++yIndex;
+        xIndex = 0;
     }
     os << numOffset;
     for (char c = 'A'; c < 'I'; ++c)
@@ -121,7 +127,7 @@ int Board::getYsize() const { return ysize; }
 
 ostream &operator<<(ostream &out, const Board b) 
 {
-    out << b;
+    out << b.print();
     return out;
 }
 
@@ -133,9 +139,8 @@ void Board::move(const Data pos)
     Piece *fromPiece = board.at(from.getX()).at(from.getY()).getPiece();
     Piece *deletedToPiece = board.at(to.getX()).at(to.getY()).getPiece();
 
-    delete board.at(from.getX()).at(from.getY()).getPiece(); // Delete piece at old position
+    //delete board.at(from.getX()).at(from.getY()).getPiece(); // Delete piece at old position
     board.at(from.getX()).at(from.getY()).setPiece(nullptr); // Set from tile piece position to nullptr
     board.at(to.getX()).at(to.getY()).setPiece(fromPiece);   // Set to position to the new piece
-
     delete deletedToPiece; // Safe as empty piece should always be nullptr
 }
