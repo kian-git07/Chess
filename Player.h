@@ -53,12 +53,19 @@ class ComputerPlayer : public Player{
 
     Data pickRandom(const vector<Data> &moves);
 
+    int getPieceValue(const Piece *p);
+
+    int evaluateMove(Board &board, const Data &move);
+
+    int getMaxPossibleLoss(Board &board, const Data &move);
+
     public:
         ComputerPlayer(int level, string color, Board &b);   
         Data generateMove() override;
         Data genL1(Board &board);
         Data genL2(Board &board);
         Data genL3(Board &board);
+        Data genL4(Board &board);
         ~ComputerPlayer() = default;
 };
 
