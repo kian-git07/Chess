@@ -6,6 +6,7 @@
 #include <sstream>
 
 #include "Board.h"
+#include "Constants.h"
 
 using namespace std;
 
@@ -25,8 +26,8 @@ Coord Terminal::getMove() {
 
 // Returns the color name used in game messages.
 static string colorName(const string &color) {
-    if (color == "white" || color == "White") return "White";
-    if (color == "black" || color == "Black") return "Black";
+    if (color == CONST::WHITE || color == "white" || color == "White") return "White";
+    if (color == CONST::BLACK || color == "black" || color == "Black") return "Black";
     throw "Unknown chess color";
 }
 
