@@ -57,6 +57,73 @@ Data ComputerPlayer::pickRandom(const vector<Data> &moves){
     return moves[moveIdx];
 }
 
+int ComputerPlayer::getPieceValue(const Piece *p){
+    if(p == nullptr){ return 0; }
+
+    string symbol = p->Sym();
+    if(symbol == CONST::B_PAWN || symbol == CONST::W_PAWN){
+        return 1;
+    }
+    else if(symbol == CONST::B_KNIGHT || symbol == CONST::W_KNIGHT){
+        return 3;
+    }
+    else if(symbol == CONST::B_BISHOP || symbol == CONST::W_BISHOP){
+        return 5;
+    }
+    else if(symbol == CONST::B_ROOK || symbol == CONST::W_ROOK){
+        return 7;
+    }
+    else if(symbol == CONST::B_QUEEN || symbol == CONST::W_QUEEN){
+        return 9;
+    }
+    return 0;
+}
+
+int ComputerPlayer::getMaxPossibleLoss(Board &board, const Data &move){
+    auto &Tile = board.getBoard();
+    int maxLoss = 0;
+
+    for(int i = 0; i < Tile.size(); i++){
+        for(int j = 0; j<Tile[i].size(); j++){
+
+            Piece *p = Tile[i][j].getPiece();
+
+            if(p == nullptr){ continue; }
+            if(p->Color() != color){ continue; }
+            
+            Coord Pos{i, j};
+
+            //we check if position is teh initial position of the piece
+            // if it is then we change the position to teh updated position 
+            // in order to stimulate the move
+            if(Pos == move.getFrom()){
+                Pos = move.getTo();
+            }
+            if(Piece::checkSquareAttacked(Pos, color, Tile, &move)){
+                int pieceLoss = getPieceValue(p);
+                if(pieceLoss < maxLoss){
+                    maxLoss = pieceLoss;
+                }
+            }
+
+        }
+    }
+    return maxLoss;
+}
+
+int ComputerPlayer::evaluateMove(Board &board, const Data &move){
+    auto &Tile = board.getBoard();
+    Coord to = move.getTo();
+
+    Piece *projCapturedPiece = Tile[to.getX()][to.getX()].getPiece();
+
+    int pointsGained = getPieceValue(projCapturedPiece);
+    int pointsLost = getMaxPossibleLoss(board, move);
+
+    return pointsGained - pointsLost;
+
+}
+
 
 Data ComputerPlayer::genL1(Board &board){
     vector<Data> PossibleMoves= getValidMoves(board, color);
@@ -93,16 +160,38 @@ Data ComputerPlayer::genL3(Board &board){
     return pickRandom(PossibleMoves);
 }
 
+Data ComputerPlayer::genL4(Board &board){
+    vector<Data> PossibleMoves = getValidMoves(board, color);
+    vector<Data> PrefferedMoves;
+    auto bestScore = -10000;
+    for(int i = 0; i < PossibleMoves.size(); i++){
+        int score = evaluateMove(board, PossibleMoves[i]);
+
+        if(score > bestScore){
+            bestScore = score;
+            PrefferedMoves.clear();
+            PrefferedMoves.push_back(PossibleMoves[i]);
+        }
+        else if(score == bestScore){
+            PrefferedMoves.push_back(PossibleMoves[i]);
+        }
+    }
+    return pickRandom(PrefferedMoves);
+}
+
 Data ComputerPlayer::generateMove(){
     cout << "Made to generate move for the computer" << endl;
     if(level == 1) {
         return genL1(b);
     }
-    else if(level ==2){
+    else if(level == 2){
         return genL2(b);
     }
     else if(level == 3){
         return genL3(b);
+    }
+    else if(level == 4){
+        return genL4(b);
     }
     else{
         throw "Invalid Level";
