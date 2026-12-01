@@ -7,6 +7,8 @@
 #include "Player.h"
 #include "terminal.h"
 #include "data.h"
+#include "history.h"
+#include "InputOutput.h"
 
 using namespace std;
 
@@ -16,6 +18,7 @@ Controller::Controller(Board &b, ostream &out, istream &in) : b{b}, out{out}, in
 void Controller::start(Player *p1, Player *p2)
 {
     Terminal t{cout, cin};
+    History history;
 
     bool alternator = true;
 
@@ -26,7 +29,7 @@ void Controller::start(Player *p1, Player *p2)
         out << b;
         out << "Enter command: ";
 
-        in >> command;
+        if (!(in >> command)) break;
 
         if (command == "resign")
         {
@@ -37,6 +40,36 @@ void Controller::start(Player *p1, Player *p2)
 
         if (command == "quit") break;
 
+        if (command == "history")
+        {
+            const auto moves = history.movesNewestFirst();
+            if (moves.empty()) out << "No moves recorded." << endl;
+            for (const Data &move : moves) out << move << '\n';
+            continue;
+        }
+
+        if (command == "save")
+        {
+            out << (history.writeLocal() ? "Game saved." : "Could not save game.") << endl;
+            continue;
+        }
+
+        if (command == "load")
+        {
+            string fileName;
+            if (!(in >> fileName)) break;
+            try
+            {
+                const Queue moves = InputOutput::readMoves(fileName);
+                for (const Data &move : moves) out << move << '\n';
+            }
+            catch (const char *message)
+            {
+                out << message << endl;
+            }
+            continue;
+        }
+
         if (command == "m")
         {
             cout << "Read m command" << endl;
@@ -46,8 +79,7 @@ void Controller::start(Player *p1, Player *p2)
             Data move = alternator ? p1->generateMove() : p2->generateMove();
             //cout << "Move: " << move.getFrom() << move.getTo() << endl;
             b.move(move); // Make the move on the board
-            //cout << "Made past move" << endl;
-            string color = alternator ? CONST::WHITE : CONST::BLACK;
+            history.recordMove(move, alternator ? "White" : "Black");
 
             if (alternator ? p2->IsCheck(b, CONST::BLACK) : p1->IsCheck(b, CONST::WHITE))
             {

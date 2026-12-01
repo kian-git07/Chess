@@ -18,7 +18,7 @@ Coord InputOutput::parseSquare(const string &square) {
             
             throw "Invalid chess square";
         }
-    return Coord{square[0] - 'a', square[1] - '1'};
+    return Coord{square[0] - 'a', '8' - square[1]};
 }
 
 Queue InputOutput::readMoves(const string &fileName) {
