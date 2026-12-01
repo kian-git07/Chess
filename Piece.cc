@@ -20,6 +20,8 @@ string Piece::Color() const { return color; }
 
 string Piece::Sym() const { return symbol; }
 
+string Piece::Id() const { return id; }
+
 void Piece::setSym(string symbol) { this->symbol = symbol; }
 
 bool Piece::checkValidMove(Coord coord, const vector<vector<Tile>> &board) const
@@ -70,28 +72,43 @@ bool Piece::clearPath(Coord from, Coord to, const Position &position)
 bool Piece::isAttacked(Coord square, const string &color, const Position &position)
 {
     if (!onBoard(square, position)) return false;
-
+    cout << "Made past onboard" << endl;
     for (int x = 0; x < static_cast<int>(position.size()); ++x)
     {
         for (int y = 0; y < static_cast<int>(position[x].size()); ++y)
         {
             const Piece *attacker = position[x][y];
-            if (!attacker || attacker->color == color) continue;
+            cout << "Got peice (x, y)" << "(" << x << ", " << y << ")" << endl;
+            cout << "atk : " << attacker << endl;
 
+            if (attacker != nullptr)
+            {
+                cout << "Attacker is not nullptr" << endl;
+                cout << "Color: " << attacker->Color();
+            }
+
+            if (attacker == nullptr || attacker->Color() == color)
+            {
+                cout << "atk: " << attacker << endl;
+                continue;
+            }
+            cout << "Piece is valid" << endl;
             int dx = square.getX() - x;
             int dy = square.getY() - y;
             int horizontal = abs(dx);
             int vertical = abs(dy);
             if (horizontal == 0 && vertical == 0) continue;
 
-            const string &type = attacker->id;
+            const string &type = attacker->Id();
             if (type == "king" && horizontal <= 1 && vertical <= 1) return true;
             if (type == "knight" && horizontal * vertical == 2) return true;
-            if (type == "pawn" || attacker->symbol == CONST::W_PAWN || attacker->symbol == CONST::B_PAWN)
+            if (type == "pawn" || attacker->Sym() == CONST::W_PAWN || attacker->Sym() == CONST::B_PAWN)
             {
-                int forward = attacker->color == CONST::WHITE ? -1 : 1;
+                int forward = attacker->Color() == CONST::WHITE ? -1 : 1;
                 if (horizontal == 1 && dy == forward) return true;
             }
+
+            cout << "Made past first set of checks" << endl;
 
             bool straight = dx == 0 || dy == 0;
             bool diagonal = horizontal == vertical;
@@ -99,8 +116,10 @@ bool Piece::isAttacked(Coord square, const string &color, const Position &positi
                  || (diagonal && (type == "bishop" || type == "queen")))
                 && clearPath(Coord{x, y}, square, position))
             {
+                cout << "Made into clearPath check" << endl;
                 return true;
             }
+            cout << "made past second set of checks" << endl;
         }
     }
     return false;
@@ -120,7 +139,7 @@ vector<Coord> Piece::movesInDirections(const Piece *piece, const vector<vector<T
         {
             const Piece *occupant = position[x][y];
             if (occupant == piece) from = Coord{x, y};
-            if (occupant && occupant->id == "king" && occupant->color == piece->color)
+            if (occupant && occupant->Id() == "king" && occupant->Color() == piece->Color())
             {
                 king = Coord{x, y};
             }
@@ -137,12 +156,12 @@ vector<Coord> Piece::movesInDirections(const Piece *piece, const vector<vector<T
         while (onBoard(Coord{x, y}, position))
         {
             const Piece *occupant = position[x][y];
-            if (occupant && (occupant->color == piece->color || occupant->id == "king")) break;
+            if (occupant && (occupant->Color() == piece->Color() || occupant->Id() == "king")) break;
 
             Coord destination{x, y};
             position[x][y] = piece;
-            Coord defendedSquare = piece->id == "king" ? destination : king;
-            if (!isAttacked(defendedSquare, piece->color, position)) moves.push_back(destination);
+            Coord defendedSquare = piece->Id() == "king" ? destination : king;
+            if (!isAttacked(defendedSquare, piece->Color(), position)) moves.push_back(destination);
             position[x][y] = occupant;
 
             if (!sliding || occupant) break;
@@ -156,6 +175,7 @@ vector<Coord> Piece::movesInDirections(const Piece *piece, const vector<vector<T
 bool Piece::checkSquareAttacked(Coord square, const string &color, const vector<vector<Tile>> &board,
                                 const Data *move)
 {
+    cout << "Made into square attacked functions" << endl;
     Position position = getPosition(board);
     if (move)
     {
@@ -164,5 +184,6 @@ bool Piece::checkSquareAttacked(Coord square, const string &color, const vector<
         position[to.getX()][to.getY()] = position[from.getX()][from.getY()];
         position[from.getX()][from.getY()] = nullptr;
     }
+    cout << "made to return statement" << endl;
     return isAttacked(square, color, position);
 }

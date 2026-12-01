@@ -12,7 +12,6 @@ string Tile::getName() const { return name; }
 
 void Tile::setPiece(Piece *p)
 {
-    delete piece;
     piece = p;
 }
 

@@ -138,6 +138,8 @@ void Board::move(const Data pos)
 
     Piece *fromPiece = board.at(from.getX()).at(from.getY()).getPiece();
     Piece *deletedToPiece = board.at(to.getX()).at(to.getY()).getPiece();
+    cout << "Form : " << fromPiece << endl;
+    cout << "To : " << deletedToPiece << endl;
 
     //delete board.at(from.getX()).at(from.getY()).getPiece(); // Delete piece at old position
     board.at(from.getX()).at(from.getY()).setPiece(nullptr); // Set from tile piece position to nullptr

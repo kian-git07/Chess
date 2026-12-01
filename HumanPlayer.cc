@@ -46,8 +46,11 @@ HumanPlayer::HumanPlayer(string color, Terminal &t, Board &b) :
 
 Data HumanPlayer::generateMove()
 {
-    t.printPlayerMoveOp(list);
+    cout << "Made to generate move" << endl;
+    //t.printPlayerMoveOp(list);
+    //cout << "Made past player move op print" << endl;
     Data playerMove = t.getUserMove();
+    cout << "Made past recording user move input" << endl;
     return playerMove;
 }
 

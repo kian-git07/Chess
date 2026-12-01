@@ -94,6 +94,7 @@ Data ComputerPlayer::genL3(Board &board){
 }
 
 Data ComputerPlayer::generateMove(){
+    cout << "Made to generate move for the computer" << endl;
     if(level == 1) {
         return genL1(b);
     }

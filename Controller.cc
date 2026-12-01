@@ -17,7 +17,7 @@ void Controller::start(Player *p1, Player *p2)
 {
     Terminal t{cout, cin};
 
-    bool alternator = false;
+    bool alternator = true;
 
     string command = "";
     out << "The game has started!" << endl;
@@ -30,7 +30,7 @@ void Controller::start(Player *p1, Player *p2)
 
         if (command == "resign")
         {
-            t.showResignation(alternator ? CONST::BLACK : CONST::WHITE);
+            t.showResignation(alternator ? CONST::WHITE : CONST::BLACK);
             t.showFinalScore();
             break;
         }
@@ -40,14 +40,23 @@ void Controller::start(Player *p1, Player *p2)
         if (command == "m")
         {
             cout << "Read m command" << endl;
+
+            cout << "p1: " << p1 << endl;
+            cout << "p2: " << p2 << endl;
+
             Data move = alternator ? p1->generateMove() : p2->generateMove();
-            cout << "Move: " << move << endl;
+            cout << "Move: " << move.getFrom() << move.getTo() << endl;
             b.move(move); // Make the move on the board
             cout << "Made past move" << endl;
             string color = alternator ? CONST::WHITE : CONST::BLACK;
 
             if (alternator ? p2->IsCheck(b, CONST::BLACK) : p1->IsCheck(b, CONST::WHITE))
+            {
+                cout << "made into check functions" << endl;
                 t.showCheck(alternator ? CONST::BLACK : CONST::WHITE);
+                cout << "Made past show check" << endl;
+            }
+            cout << "Made past check check" << endl;
 
             if (gameOver(b, p1, p2))
             {
@@ -55,12 +64,14 @@ void Controller::start(Player *p1, Player *p2)
                 t.showFinalScore();
                 break;
             }
-
+            cout << "Made past gameOver check" << endl;
             if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
             {
                 t.showStalemate();
                 t.showFinalScore();
             }
+
+            cout << "Made past Stalemate check" << endl;
             alternator = !alternator;
         }
    }
