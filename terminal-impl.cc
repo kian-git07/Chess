@@ -5,7 +5,7 @@
 #include <iostream>
 #include <sstream>
 
-#include "board.h"
+#include "Board.h"
 
 using namespace std;
 

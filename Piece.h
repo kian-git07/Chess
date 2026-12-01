@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 #include "Coord.h"
-#include "Data.h"
+#include "data.h"
 
 using namespace std;
 

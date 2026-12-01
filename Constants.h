@@ -1,6 +1,7 @@
 #ifndef CONSTANTS_H
 #define CONSTANTS_H
 #include <string>
+#include <vector>
 
 using std::string;
 
@@ -26,7 +27,7 @@ struct CONST
     static inline const string BLACK = "b";
 
     static inline const int XSIZE = 8;
-    static inline const int YSIZE = 9;
+    static inline const int YSIZE = 8;
 
     static inline const vector<string> pieceIndex = { "Pawn", "Queen", "King", "Knight", "Bishop", "Rook" };
 };
