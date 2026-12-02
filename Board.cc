@@ -9,16 +9,6 @@
 using namespace std;
 
 string Board::computeColor(int x, int y) { return ((x + y) % 2 == 0) ? CONST::WHITE : CONST::BLACK; }
-string Board::computeName(int x, int y) 
-{
-    if (x < 0 || y < 0 || x > xsize || y > ysize)
-    {
-        cerr << "There is an error with the name computations" << endl;
-    }
-    ostringstream os;
-    os << char('H' - x) << y + 1;
-    return os.str();
-}
 
 void Board::setPieces()
 {
@@ -67,7 +57,7 @@ Board::Board(int xsize, int ysize) : xsize{xsize}, ysize{ysize}
     {
         board.push_back(vector<Tile>());
         for (int j = 0; j < ysize; ++j)
-            board.at(i).push_back(Tile(computeColor(i, j), computeName(i, j), nullptr));
+            board.at(i).push_back(Tile(computeColor(i, j), Coord::compName(i, j), nullptr));
     }
     setPieces();
 }

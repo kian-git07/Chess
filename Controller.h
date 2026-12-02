@@ -1,12 +1,10 @@
 #ifndef CONTROLLER_H
 #define CONTROLLER_H
 #include "Tile.h"
-#include "Constants.h"
 #include "Board.h"
 #include "Player.h"
 #include <string>
 #include <iostream>
-#include <vector>
 
 using namespace std;
 

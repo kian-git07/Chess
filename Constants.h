@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 
-using std::string;
+using namespace std;
 
 struct CONST
 {
