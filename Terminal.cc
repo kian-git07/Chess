@@ -1,12 +1,11 @@
-#include "terminal.h"
-#include "Piece.h"
-#include "Coord.h"
-
 #include <iostream>
 #include <sstream>
 
 #include "Board.h"
 #include "Constants.h"
+#include "terminal.h"
+#include "Piece.h"
+#include "Coord.h"
 
 using namespace std;
 

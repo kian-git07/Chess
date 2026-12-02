@@ -2,7 +2,6 @@
 #include "Constants.h"
 #include "Tile.h"
 #include "data.h"
-#include <cstdlib>
 
 using namespace std;
 
@@ -77,21 +76,8 @@ bool Piece::isAttacked(Coord square, const string &color, const Position &positi
         for (int y = 0; y < static_cast<int>(position[x].size()); ++y)
         {
             const Piece *attacker = position[x][y];
-            //cout << "Got peice (x, y) " << "(" << x << ", " << y << ")" << endl;
-            //cout << "atk : " << attacker << endl;
 
-            if (attacker != nullptr)
-            {
-                //cout << "Attacker is not nullptr" << endl;
-                //cout << "Color: " << attacker->Color();
-            }
-
-            if (attacker == nullptr || attacker->Color() == color)
-            {
-                //cout << "atk: " << attacker << endl;
-                continue;
-            }
-            //cout << "Piece is valid" << endl;
+            if (attacker == nullptr || attacker->Color() == color) { continue; }
             int dx = square.getX() - x;
             int dy = square.getY() - y;
             int horizontal = abs(dx);
@@ -107,18 +93,14 @@ bool Piece::isAttacked(Coord square, const string &color, const Position &positi
                 if (horizontal == 1 && dy == forward) return true;
             }
 
-            //cout << "Made past first set of checks" << endl;
-
             bool straight = dx == 0 || dy == 0;
             bool diagonal = horizontal == vertical;
             if (((straight && (type == "rook" || type == "queen"))
                  || (diagonal && (type == "bishop" || type == "queen")))
                 && clearPath(Coord{x, y}, square, position))
             {
-                //cout << "Made into clearPath check" << endl;
                 return true;
             }
-            //cout << "made past second set of checks" << endl;
         }
     }
     return false;
@@ -174,7 +156,6 @@ vector<Coord> Piece::movesInDirections(const Piece *piece, const vector<vector<T
 bool Piece::checkSquareAttacked(Coord square, const string &color, const vector<vector<Tile>> &board,
                                 const Data *move)
 {
-    //cout << "Made into square attacked functions" << endl;
     Position position = getPosition(board);
     if (move)
     {
@@ -183,6 +164,5 @@ bool Piece::checkSquareAttacked(Coord square, const string &color, const vector<
         position[to.getX()][to.getY()] = position[from.getX()][from.getY()];
         position[from.getX()][from.getY()] = nullptr;
     }
-    //cout << "made to return statement" << endl;
     return isAttacked(square, color, position);
 }

@@ -1,10 +1,11 @@
-#include "Piece.h"
-#include "Board.h"
-#include "Constants.h"
 #include <vector>
 #include <iostream>
 #include <sstream>
 #include <memory>
+
+#include "Piece.h"
+#include "Board.h"
+#include "Constants.h"
 
 using namespace std;
 
@@ -132,8 +133,6 @@ void Board::move(const Data pos)
 
     Piece *fromPiece = board.at(from.getX()).at(from.getY()).getPiece();
     Piece *toPiece = board.at(to.getX()).at(to.getY()).getPiece();
-    //cout << "Form : " << fromPiece << endl;
-    //cout << "To : " << toPiece << endl;
 
     board.at(from.getX()).at(from.getY()).setPiece(nullptr); // Set from tile piece position to nullptr
     board.at(to.getX()).at(to.getY()).setPiece(nullptr);

@@ -1,6 +1,6 @@
-#include "data.h"
-
 #include <ostream>
+
+#include "data.h"
 
 using namespace std;
 

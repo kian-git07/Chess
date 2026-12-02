@@ -1,6 +1,7 @@
+#include <utility>
+
 #include "queue.h"
 
-#include <utility>
 using namespace std;
 
 void Queue::clear() {

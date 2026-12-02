@@ -1,7 +1,8 @@
 #include <sstream>
 #include <iostream>
-#include <cstdlib>
 #include <memory>
+
+#include "Constants.h"
 #include "Controller.h"
 #include "Board.h"
 #include "Player.h"
@@ -35,7 +36,6 @@ void Controller::start(Player *p1, Player *p2)
     History history;
 
     bool alternator = true;
-    //bool gameFinished = false;
 
     string command = "";
     out << "The game has started!" << endl;
@@ -56,37 +56,25 @@ void Controller::start(Player *p1, Player *p2)
             const string playerColor = alternator ? "White" : "Black";
             t.showCheckmate(playerColor);
             t.showFinalScore();
-            //gameFinished = true;
             b.setPieces();
             continue;
         }
-        //cout << "Made past gameOver check" << endl;
         if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
         {
             t.showStalemate();
             t.showFinalScore();
             b.setPieces();
-            //gameFinished = true;
             continue;
         }
 
 
         if (!(in >> command)) break;
 
-        /*
-        if (gameFinished && (command == "m" || command == "resign"))
-        {
-            out << "The game has ended." << endl;
-            continue;
-        }
-        */
-
         if (command == "resign")
         {
             t.showResignation(alternator ? "White" : "Black");
             t.showFinalScore();
             b.setPieces();
-            //gameFinished = true;
             continue;
         }
         else if (command == "quit") break;
@@ -125,12 +113,7 @@ void Controller::start(Player *p1, Player *p2)
 
         else if (command == "m")
         {
-            //cout << "Read m command" << endl;
-
-            //cout << "p1: " << p1 << endl;
-            //cout << "p2: " << p2 << endl;
             Data move = alternator ? p1->generateMove() : p2->generateMove();
-            //cout << "Move: " << move.getFrom() << move.getTo() << endl;
             b.move(move); // Make the move on the board
 
             const string playerColor = alternator ? "White" : "Black";
@@ -138,31 +121,24 @@ void Controller::start(Player *p1, Player *p2)
 
             if (alternator ? p2->IsCheck(b, CONST::BLACK) : p1->IsCheck(b, CONST::WHITE))
             {
-                //cout << "made into check functions" << endl;
                 t.showCheck(alternator ? "Black" : "White");
-                //cout << "Made past show check" << endl;
             }
-            //cout << "Made past check check" << endl;
 
             if (gameOver(b, p1, p2))
             {
                 t.showCheckmate(playerColor);
                 t.showFinalScore();
-                //gameFinished = true;
                 b.setPieces();
                 break;
             }
-            //cout << "Made past gameOver check" << endl;
             if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
             {
                 t.showStalemate();
                 t.showFinalScore();
                 b.setPieces();
-                //gameFinished = true;
                 continue;
             }
 
-            //cout << "Made past Stalemate check" << endl;
             alternator = !alternator;
         }
 

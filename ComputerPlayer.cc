@@ -1,13 +1,14 @@
 #include <iostream>
 #include <string>
+#include <vector>
+#include <cstdlib>
+
+#include "Constants.h"
 #include "Coord.h"
 #include "Player.h"
 #include "Tile.h"
 #include "Piece.h"
 #include "data.h"
-#include <vector>
-#include <cstdlib>
-#include "Constants.h"
 
 using namespace std;
 
@@ -186,7 +187,6 @@ Data ComputerPlayer::genL4(Board &board){
 }
 
 Data ComputerPlayer::generateMove(){
-    //cout << "Made to generate move for the computer" << endl;
     if(level == 1) {
         return genL1(b);
     }
