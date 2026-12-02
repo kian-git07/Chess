@@ -125,10 +125,10 @@ void Controller::start(Player *p1, Player *p2)
 
         else if (command == "m")
         {
-            cout << "Read m command" << endl;
+            //cout << "Read m command" << endl;
 
-            cout << "p1: " << p1 << endl;
-            cout << "p2: " << p2 << endl;
+            //cout << "p1: " << p1 << endl;
+            //cout << "p2: " << p2 << endl;
             Data move = alternator ? p1->generateMove() : p2->generateMove();
             //cout << "Move: " << move.getFrom() << move.getTo() << endl;
             b.move(move); // Make the move on the board

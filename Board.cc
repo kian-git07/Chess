@@ -107,7 +107,7 @@ string Board::print() const
 
             os << box;
             //os << (p == nullptr ? " " : p->Sym());
-            os << (p == nullptr ?  (tileColor == CONST::WHITE ? "@" : " ") : p->Sym());
+            os << (p == nullptr ?  (tileColor == CONST::WHITE ? CONST::BLACK_TILE : CONST::WHITE_TILE) : p->Sym());
             os << " ";
             ++xIndex;
         }
@@ -142,8 +142,8 @@ void Board::move(const Data pos)
 
     Piece *fromPiece = board.at(from.getX()).at(from.getY()).getPiece();
     Piece *toPiece = board.at(to.getX()).at(to.getY()).getPiece();
-    cout << "Form : " << fromPiece << endl;
-    cout << "To : " << toPiece << endl;
+    //cout << "Form : " << fromPiece << endl;
+    //cout << "To : " << toPiece << endl;
 
     board.at(from.getX()).at(from.getY()).setPiece(nullptr); // Set from tile piece position to nullptr
     board.at(to.getX()).at(to.getY()).setPiece(nullptr);

@@ -174,7 +174,7 @@ vector<Coord> Piece::movesInDirections(const Piece *piece, const vector<vector<T
 bool Piece::checkSquareAttacked(Coord square, const string &color, const vector<vector<Tile>> &board,
                                 const Data *move)
 {
-    cout << "Made into square attacked functions" << endl;
+    //cout << "Made into square attacked functions" << endl;
     Position position = getPosition(board);
     if (move)
     {
@@ -183,6 +183,6 @@ bool Piece::checkSquareAttacked(Coord square, const string &color, const vector<
         position[to.getX()][to.getY()] = position[from.getX()][from.getY()];
         position[from.getX()][from.getY()] = nullptr;
     }
-    cout << "made to return statement" << endl;
+    //cout << "made to return statement" << endl;
     return isAttacked(square, color, position);
 }

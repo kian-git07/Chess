@@ -35,7 +35,7 @@ int main()
     //cout << "Made here" << endl;
     Controller ct{b, cout, cin};
 
-    cout << "player1 : player2 " << player1 << " : " << player2 << endl;
+    //cout << "player1 : player2 " << player1 << " : " << player2 << endl;
     //string player1 = "human";
     //string player2 = "computer";
     //int level = 1;

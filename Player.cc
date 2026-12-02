@@ -4,7 +4,7 @@
 using namespace std;
 
 bool Player::IsCheck(Board &board, const string &color, const Data *move){
-    cout << "Made into check functions" << endl;
+    //cout << "Made into check functions" << endl;
     auto &Tile = board.getBoard();
     string kingSym = (color == CONST::WHITE) ? CONST::W_KING : CONST::B_KING;
 
@@ -19,11 +19,11 @@ bool Player::IsCheck(Board &board, const string &color, const Data *move){
                 if (move != nullptr && kingPos == move->getFrom()) {
                     kingPos = move->getTo();
                 }
-                cout << "Returning checkSqureAttacked" << endl;
+                //cout << "Returning checkSqureAttacked" << endl;
                 return Piece::checkSquareAttacked(kingPos, color, Tile, move);
             }
         }
     }
-    cout << "Made out of isCheck with false" << endl;
+    //cout << "Made out of isCheck with false" << endl;
     return false;
 }

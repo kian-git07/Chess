@@ -35,7 +35,7 @@ static string colorName(const string &color) {
 // Writes a whole or half-point score without trailing zeros.
 static void writeScore(int halfPoints, ostream &out) {
     out << halfPoints / 2;
-    if (halfPoints % 2 != 0) cout << ".5";
+    if (halfPoints % 2 != 0) out << ".5";
     out << '\n';
 }
 

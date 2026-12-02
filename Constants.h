@@ -30,6 +30,8 @@ struct CONST
     static inline const int YSIZE = 8;
 
     static inline const vector<string> pieceIndex = { "Pawn", "Queen", "King", "Knight", "Bishop", "Rook" };
+    static inline const string WHITE_TILE = " ";
+    static inline const string BLACK_TILE = "#";
 };
 
 #endif
