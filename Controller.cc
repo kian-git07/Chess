@@ -142,6 +142,29 @@ void Controller::start(Player *p1, Player *p2)
                 Coord coord = Coord::compCoord(move);
                 if (type == CONST::B_BISHOP)
                     board.at(coord.getX()).at(coord.getY()).setPiece(new Bishop{CONST::BLACK});
+                else if (type == CONST::B_KNIGHT)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new Knight{CONST::BLACK});
+                else if (type == CONST::B_PAWN)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new Pawn{CONST::BLACK, CONST::B_PAWN});
+                else if (type == CONST::B_KING)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new King{CONST::BLACK});
+                else if (type == CONST::B_QUEEN)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new Queen{CONST::BLACK});
+                else if (type == CONST::B_ROOK)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new Rook{CONST::BLACK});
+
+                else if (type == CONST::W_BISHOP)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new Bishop{CONST::WHITE});
+                else if (type == CONST::W_KNIGHT)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new Knight{CONST::WHITE});
+                else if (type == CONST::W_PAWN)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new Pawn{CONST::WHITE, CONST::W_PAWN});
+                else if (type == CONST::W_KING)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new King{CONST::WHITE});
+                else if (type == CONST::W_QUEEN)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new Queen{CONST::WHITE});
+                else if (type == CONST::W_ROOK)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new Rook{CONST::WHITE});
             }
         }
 
