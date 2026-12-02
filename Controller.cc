@@ -21,7 +21,7 @@ void Controller::start(Player *p1, Player *p2)
     History history;
 
     bool alternator = true;
-    bool gameFinished = false;
+    //bool gameFinished = false;
 
     string command = "";
     out << "The game has started!" << endl;
@@ -32,23 +32,26 @@ void Controller::start(Player *p1, Player *p2)
 
         if (!(in >> command)) break;
 
+        /*
         if (gameFinished && (command == "m" || command == "resign"))
         {
             out << "The game has ended." << endl;
             continue;
         }
+        */
 
         if (command == "resign")
         {
             t.showResignation(alternator ? "White" : "Black");
             t.showFinalScore();
-            gameFinished = true;
+            b.setPieces();
+            //gameFinished = true;
             continue;
         }
 
-        if (command == "quit") break;
+        else if (command == "quit") break;
 
-        if (command == "history")
+        else if (command == "history")
         {
             const auto moves = history.movesNewestFirst();
             if (moves.empty()) out << "No moves recorded." << endl;
@@ -56,7 +59,7 @@ void Controller::start(Player *p1, Player *p2)
             continue;
         }
 
-        if (command == "save")
+        else if (command == "save")
         {
             string fileName;
             if (history.writeNextGame(fileName)) out << "Game saved to " << fileName << '.' << endl;
@@ -64,7 +67,7 @@ void Controller::start(Player *p1, Player *p2)
             continue;
         }
 
-        if (command == "load")
+        else if (command == "load")
         {
             string fileName;
             if (!(in >> fileName)) break;
@@ -80,7 +83,7 @@ void Controller::start(Player *p1, Player *p2)
             continue;
         }
 
-        if (command == "m")
+        else if (command == "m")
         {
             cout << "Read m command" << endl;
 
@@ -104,22 +107,50 @@ void Controller::start(Player *p1, Player *p2)
             {
                 t.showCheckmate(playerColor);
                 t.showFinalScore();
-                gameFinished = true;
-                continue;
+                //gameFinished = true;
+                b.setPieces();
+                break;
             }
             //cout << "Made past gameOver check" << endl;
             if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
             {
                 t.showStalemate();
                 t.showFinalScore();
-                gameFinished = true;
+                b.setPieces();
+                //gameFinished = true;
                 continue;
             }
 
             //cout << "Made past Stalemate check" << endl;
             alternator = !alternator;
         }
-   }
+
+        else if (command == "set")
+        {
+            b.setEmpty();
+
+            string type;
+            string move;
+            string color;
+            auto &board = b.getBoard();
+            out << "What piece do you want to place: ";
+            in >> type;
+            if (type != "exit")
+            {
+                out << "Enter coordinate to place piece: ";
+                in >> move;
+                Coord coord = Coord::compCoord(move);
+                if (type == CONST::B_BISHOP)
+                    board.at(coord.getX()).at(coord.getY()).setPiece(new Bishop{CONST::BLACK});
+            }
+        }
+
+        else {
+            out << "The provided command is invalid." << endl;
+            out << "Please try again: ";
+            in >> command;
+        }
+    }
 }
 
 bool Controller::stalemate(Board &b, string color)

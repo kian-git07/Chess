@@ -18,7 +18,8 @@ int main()
     //cout << "After board" << endl;
 
     string line;
-    cout << "Game type?";
+    t.showModes();
+    cout << "Game type?: ";
     getline(cin, line); // TODO: THIS NEED TO BE UNCOMMENTED
     
     istringstream is{line};

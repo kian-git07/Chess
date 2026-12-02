@@ -129,7 +129,7 @@ void Terminal::printPlayerMoveOp(const vector<Data> validMoves, const vector<vec
     out << endl;
 }
 
-Data Terminal::extractMove(const string input) const
+Data Terminal::extractMove(const string input)
 {
     string from, to = "";
 

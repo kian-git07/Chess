@@ -21,16 +21,9 @@ string Board::computeName(int x, int y)
     return os.str();
 }
 
-void Board::setPieces(vector<vector<Tile>> &board)
+void Board::setPieces()
 {
-    for (int i = 0; i < xsize; ++i)
-    {
-        for (int j = 0; j < ysize; ++j)
-        {
-            delete board.at(i).at(j).getPiece();
-            board.at(i).at(j).setPiece(nullptr);
-        }
-    }
+    setEmpty();
 
     board.at(0).at(0).setPiece(new Rook{CONST::BLACK});
     board.at(1).at(0).setPiece(new Knight{CONST::BLACK});
@@ -57,6 +50,18 @@ void Board::setPieces(vector<vector<Tile>> &board)
     }
 }
 
+void Board::setEmpty()
+{
+    for (int i = 0; i < xsize; ++i)
+    {
+        for (int j = 0; j < ysize; ++j)
+        {
+            delete board.at(i).at(j).getPiece();
+            board.at(i).at(j).setPiece(nullptr);
+        }
+    }
+}
+
 Board::Board(int xsize, int ysize) : xsize{xsize}, ysize{ysize}
 {
     for (int i = 0; i < xsize; ++i)
@@ -65,7 +70,7 @@ Board::Board(int xsize, int ysize) : xsize{xsize}, ysize{ysize}
         for (int j = 0; j < ysize; ++j)
             board.at(i).push_back(Tile(computeColor(i, j), computeName(i, j), nullptr));
     }
-    setPieces(board);
+    setPieces();
 }
 
 string line(int len) 

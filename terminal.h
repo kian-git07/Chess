@@ -20,12 +20,11 @@ class Terminal : public InputOutput {
     // Awards one point to the given player
     void awardWin(const string &winner);
 
-    void showModes() const;
-    Data extractMove(const string input) const;
     bool invalidMove(const Data move, const vector<Data> validMoves) const;
 
     public:
         Terminal(ostream &out, istream &in);
+
         // Displays the current board in the terminal
         void display(const Board &board) override;
 
@@ -56,8 +55,10 @@ class Terminal : public InputOutput {
         void printPlayerMoveOp(const vector<Data> validMoves,
                                 const vector<vector<Tile>> &board) const;
         void showModes() const;
+
         Data getUserMove(const vector<Data> validMoves) const;
 
+        static Data extractMove(const string input);
 };
 
 #endif

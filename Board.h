@@ -17,7 +17,8 @@ class Board {
     public:
     explicit Board(int xsize = 8, int ysize = 8);
 
-    void setPieces(vector<vector<Tile>> &board);
+    void setPieces();
+    void setEmpty();
 
     void move(const Data pos);
 
