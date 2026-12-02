@@ -30,6 +30,27 @@ void Controller::start(Player *p1, Player *p2)
         out << b;
         out << "Enter command: ";
 
+        if (gameOver(b, p1, p2))
+        {
+            const string playerColor = alternator ? "White" : "Black";
+            cout << "Made past playerColor" << endl;
+            t.showCheckmate(playerColor);
+            t.showFinalScore();
+            //gameFinished = true;
+            b.setPieces();
+            break;
+        }
+        //cout << "Made past gameOver check" << endl;
+        if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
+        {
+            t.showStalemate();
+            t.showFinalScore();
+            b.setPieces();
+            //gameFinished = true;
+            continue;
+        }
+
+
         if (!(in >> command)) break;
 
         /*
@@ -48,7 +69,6 @@ void Controller::start(Player *p1, Player *p2)
             //gameFinished = true;
             continue;
         }
-
         else if (command == "quit") break;
 
         else if (command == "history")
@@ -92,6 +112,7 @@ void Controller::start(Player *p1, Player *p2)
             Data move = alternator ? p1->generateMove() : p2->generateMove();
             //cout << "Move: " << move.getFrom() << move.getTo() << endl;
             b.move(move); // Make the move on the board
+
             const string playerColor = alternator ? "White" : "Black";
             history.recordMove(move, playerColor);
 
@@ -129,16 +150,23 @@ void Controller::start(Player *p1, Player *p2)
         {
             b.setEmpty();
 
-            string type;
+            string type = "";
             string move;
             string color;
             auto &board = b.getBoard();
-            out << "What piece do you want to place: ";
-            in >> type;
-            if (type != "exit")
+            while (true)
             {
+                out << "What piece do you want to place: ";
+                in >> type;
+                if (type == "exit")
+                {
+                    out << "Exiting piece setter" << endl;
+                    break;
+                }
                 out << "Enter coordinate to place piece: ";
                 in >> move;
+                if (move == "exit")
+                    break;
                 Coord coord = Coord::compCoord(move);
                 if (type == CONST::B_BISHOP)
                     board.at(coord.getX()).at(coord.getY()).setPiece(new Bishop{CONST::BLACK});
@@ -165,13 +193,13 @@ void Controller::start(Player *p1, Player *p2)
                     board.at(coord.getX()).at(coord.getY()).setPiece(new Queen{CONST::WHITE});
                 else if (type == CONST::W_ROOK)
                     board.at(coord.getX()).at(coord.getY()).setPiece(new Rook{CONST::WHITE});
+                out << b;
             }
         }
 
         else {
             out << "The provided command is invalid." << endl;
-            out << "Please try again: ";
-            in >> command;
+            out << "Please try again";
         }
     }
 }
