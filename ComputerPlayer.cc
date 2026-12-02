@@ -51,7 +51,7 @@ bool ComputerPlayer::checkAvoidCapture(Board &board, const Data &move){
 
 Data ComputerPlayer::pickRandom(const vector<Data> &moves){
     if(moves.empty()){
-        throw "No valid Moves";
+        cerr << "No valid Moves";
     }
     int moveIdx = rand() % moves.size();
     return moves[moveIdx];

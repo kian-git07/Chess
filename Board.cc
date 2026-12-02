@@ -14,7 +14,6 @@ string Board::computeName(int x, int y)
     if (x < 0 || y < 0 || x > xsize || y > ysize)
     {
         cerr << "There is an error with the name computations" << endl;
-        throw;
     }
     ostringstream os;
     os << char('H' - x) << y + 1;

@@ -61,7 +61,7 @@ void Queue::add(const Data &move) {
 }
 
 Data Queue::deque() {
-    if (head == nullptr) throw "Cannot dequeue from an empty queue";
+    if (head == nullptr) cerr << "Cannot dequeue from an empty queue";
 
     Node *front = head;
     Data move = front->data;

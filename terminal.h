@@ -12,8 +12,8 @@
 using namespace std;
 
 class Terminal : public InputOutput {
-    int whiteHalfPoints = 0;
-    int blackHalfPoints = 0;
+    float whiteHalfPoints = 0;
+    float blackHalfPoints = 0;
     ostream &out;
     istream &in;
 
@@ -43,6 +43,8 @@ class Terminal : public InputOutput {
 
         // Announces stalemate and awards half a point to each player
         void showStalemate();
+
+        void showDraw();
 
         // Announces and awards a point to the player who did not resign
         void showResignation(const string &resigned);

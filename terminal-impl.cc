@@ -19,7 +19,7 @@ void Terminal::display(const Board &board) {
 
 Coord Terminal::getMove() {
     string square;
-    if (!(in >> square)) throw "Cannot read a square from the terminal";
+    if (!(in >> square)) cerr << "Cannot read a square from the terminal";
     return parseSquare(square);
 }
 
@@ -28,7 +28,8 @@ Coord Terminal::getMove() {
 static string colorName(const string &color) {
     if (color == CONST::WHITE || color == "white" || color == "White") return "White";
     if (color == CONST::BLACK || color == "black" || color == "Black") return "Black";
-    throw "Unknown chess color";
+    cerr << "Unknown chess color";
+    return "";
 }
 
 // Writes a whole or half-point score without trailing zeros.
@@ -69,6 +70,13 @@ void Terminal::showStalemate() {
     ++whiteHalfPoints;
     ++blackHalfPoints;
     out << "Stalemate!\n";
+}
+
+void Terminal::showDraw()
+{
+    ++whiteHalfPoints;
+    ++blackHalfPoints;
+    out << "The game is a draw!" << endl;
 }
 
 void Terminal::showResignation(const string &resigned) {
@@ -119,7 +127,7 @@ void Terminal::printPlayerMoveOp(const vector<Data> validMoves, const vector<vec
                             .getPiece();
 
         if (p == nullptr)
-            throw "A valid piece was nullptr";
+            cerr << "A valid piece was nullptr";
 
         string sym = p->Sym();
 

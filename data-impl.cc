@@ -23,7 +23,7 @@ Data::Data(Coord from, Coord to, char promotion) :
         this->promotion != 'B' && 
         this->promotion != 'N') {
 
-        throw "Invalid promotion piece";
+        cerr << "Invalid promotion piece";
     }
 }
 

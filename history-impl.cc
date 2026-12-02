@@ -27,7 +27,7 @@ void History::recordMove(const Data &move, const string &color) {
         lastMoveWhite = false;
     } 
     
-    else throw "Unknown chess color";
+    else cerr << "Unknown chess color";
 }
 
 vector<Data> History::movesNewestFirst() const {
@@ -51,7 +51,7 @@ vector<Data> History::movesNewestFirst() const {
         const vector<Data> &playerMoves = takeWhite ? whiteMoves : blackMoves;
         auto &index = takeWhite ? whiteIndex : blackIndex;
 
-        if (index == 0) throw "Move history does not alternate";
+        if (index == 0) cerr << "Move history does not alternate";
 
         moves.push_back(playerMoves[index - 1]);
         --index;

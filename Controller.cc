@@ -15,6 +15,20 @@ using namespace std;
 Controller::Controller(Board &b, ostream &out, istream &in) : b{b}, out{out}, in{in}
 {}
 
+Piece *findKing(const vector<vector<Tile>> board, string kingSym)
+{
+    for (int i = 0; i < int(board.size()); ++i)
+        for (int j = 0; j < int(board[i].size()); ++j)
+            {
+                const Piece *p = board.at(i).at(j).getPiece();
+                if (p == nullptr) continue;
+                if (p->Sym() == kingSym)
+                    return board.at(i).at(j).getPiece();
+            }
+    return nullptr;
+}
+
+
 void Controller::start(Player *p1, Player *p2)
 {
     Terminal t{out, in};
@@ -32,13 +46,19 @@ void Controller::start(Player *p1, Player *p2)
 
         if (gameOver(b, p1, p2))
         {
+            if (findKing(b.getBoard(), CONST::W_KING) == nullptr || findKing(b.getBoard(), CONST::B_KING) == nullptr)
+            {
+                t.showDraw();
+                t.showFinalScore();
+                b.setPieces();
+                continue;
+            }
             const string playerColor = alternator ? "White" : "Black";
-            cout << "Made past playerColor" << endl;
             t.showCheckmate(playerColor);
             t.showFinalScore();
             //gameFinished = true;
             b.setPieces();
-            break;
+            continue;
         }
         //cout << "Made past gameOver check" << endl;
         if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
@@ -154,19 +174,23 @@ void Controller::start(Player *p1, Player *p2)
             string move;
             string color;
             auto &board = b.getBoard();
+
             while (true)
             {
                 out << "What piece do you want to place: ";
                 in >> type;
+
                 if (type == "exit")
                 {
                     out << "Exiting piece setter" << endl;
                     break;
                 }
+
                 out << "Enter coordinate to place piece: ";
                 in >> move;
                 if (move == "exit")
                     break;
+
                 Coord coord = Coord::compCoord(move);
                 if (type == CONST::B_BISHOP)
                     board.at(coord.getX()).at(coord.getY()).setPiece(new Bishop{CONST::BLACK});
@@ -217,19 +241,6 @@ bool Controller::stalemate(Board &b, string color)
     return true;
 }
 
-Piece *findKing(const vector<vector<Tile>> board, string kingSym)
-{
-    for (int i = 0; i < int(board.size()); ++i)
-        for (int j = 0; j < int(board[i].size()); ++j)
-            {
-                const Piece *p = board.at(i).at(j).getPiece();
-                if (p == nullptr) continue;
-                if (p->Sym() == kingSym)
-                    return board.at(i).at(j).getPiece();
-            }
-    return nullptr;
-}
-
 bool Controller::gameOver(Board &board, Player *p1, Player *p2) const
 {
     auto &b = board.getBoard();
@@ -238,7 +249,7 @@ bool Controller::gameOver(Board &board, Player *p1, Player *p2) const
 
     if (whiteKing == nullptr || blackKing == nullptr)
     {
-        throw "The king was not found";
+        return true;
     }
 
     if (whiteKing->generateValidMoves(whiteKing, b).empty() && p1->IsCheck(board, CONST::WHITE))
