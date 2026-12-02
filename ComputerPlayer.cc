@@ -114,10 +114,8 @@ int ComputerPlayer::getMaxPossibleLoss(Board &board, const Data &move){
 int ComputerPlayer::evaluateMove(Board &board, const Data &move){
     auto &Tile = board.getBoard();
 
-    Coord from = move.getFrom();
     Coord to = move.getTo();
 
-    Piece *movingPiece = Tile[from.getX()][from.getY()].getPiece();
     Piece *projCapturedPiece = Tile[to.getX()][to.getY()].getPiece();
 
     string oppColor = (color == CONST::WHITE) ? CONST::BLACK : CONST::WHITE; 
