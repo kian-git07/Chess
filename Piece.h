@@ -7,7 +7,6 @@
 #include <vector>
 
 #include "Coord.h"
-#include "data.h"
 
 using namespace std;
 

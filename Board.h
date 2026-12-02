@@ -4,7 +4,6 @@
 #include <vector>
 
 #include "Tile.h"
-#include "Queue.h"
 #include "Coord.h"
 
 class Board {

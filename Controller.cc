@@ -230,12 +230,7 @@ bool Controller::gameOver(Board &board, Player *p1, Player *p2) const
 
     if (whiteKing->generateValidMoves(whiteKing, b).empty() && p1->IsCheck(board, CONST::WHITE))
         return true;
-    if (blackKing->generateValidMoves(blackKing, b).empty() && p1->IsCheck(board, CONST::BLACK))
+    if (blackKing->generateValidMoves(blackKing, b).empty() && p2->IsCheck(board, CONST::BLACK))
         return true;
     return false;
-}
-
-void Controller::setUp()
-{
-
 }

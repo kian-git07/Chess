@@ -5,6 +5,8 @@
 
 #include "Piece.h"
 #include "Board.h"
+#include "data.h"
+#include "Queue.h"
 #include "Constants.h"
 
 using namespace std;
@@ -97,7 +99,6 @@ string Board::print() const
             string tileColor = board[xIndex][yIndex].getColor();
 
             os << box;
-            //os << (p == nullptr ? " " : p->Sym());
             os << (p == nullptr ?  (tileColor == CONST::WHITE ? CONST::BLACK_TILE : CONST::WHITE_TILE) : p->Sym());
             os << " ";
             ++xIndex;
