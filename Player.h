@@ -1,13 +1,11 @@
 #ifndef PLAYER_H
 #define PLAYER_H
-#include <iostream>
+
 #include <string>
-#include <map>
-#include "Queue.h"
+
 #include "Coord.h"
 #include "data.h"
 #include "Board.h"
-#include "Constants.h"
 #include "terminal.h"
 
 using namespace std;
@@ -25,6 +23,8 @@ class HumanPlayer : public Player {
     Terminal t;
     Board &b;
     vector<vector<Tile>> board;
+    
+    // Returns a vector of all the moves the player can make
     vector<Data> generateValidMoves() const;
     //map<Piece *, vector<Coord>> list;
 
@@ -32,7 +32,10 @@ class HumanPlayer : public Player {
 
     public:
         HumanPlayer(string color, Terminal &t, Board &b);
+
+        // Gets a move from the player
         virtual Data generateMove();
+
         string getName();
         void setName(string name);
         string getColor();

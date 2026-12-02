@@ -3,7 +3,6 @@
 
 #include <string>
 #include <iostream>
-#include <map>
 
 #include "InputOutput.h"
 #include "Piece.h"

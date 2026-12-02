@@ -1,5 +1,6 @@
 #ifndef MOVES_H
 #define MOVES_H
+
 #include "Coord.h"
 #include "Piece.h"
 

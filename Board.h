@@ -1,7 +1,9 @@
 #ifndef BOARD_H
 #define BOARD_H
-#include "Tile.h"
+
 #include <vector>
+
+#include "Tile.h"
 #include "Queue.h"
 #include "Coord.h"
 
