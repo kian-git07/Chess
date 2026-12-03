@@ -1,11 +1,12 @@
 #ifndef PIECE_H
 #define PIECE_H
+
 #include <array>
 #include <initializer_list>
 #include <string>
 #include <vector>
+
 #include "Coord.h"
-#include "data.h"
 
 using namespace std;
 

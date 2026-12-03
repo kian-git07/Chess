@@ -1,13 +1,14 @@
 #include <iostream>
 #include <string>
+#include <vector>
+#include <cstdlib>
+
+#include "Constants.h"
 #include "Coord.h"
 #include "Player.h"
 #include "Tile.h"
 #include "Piece.h"
-#include "data.h"
-#include <vector>
-#include <cstdlib>
-#include "Constants.h"
+#include "Data.h"
 
 using namespace std;
 
@@ -51,7 +52,7 @@ bool ComputerPlayer::checkAvoidCapture(Board &board, const Data &move){
 
 Data ComputerPlayer::pickRandom(const vector<Data> &moves){
     if(moves.empty()){
-        throw "No valid Moves";
+        cerr << "No valid Moves";
     }
     int moveIdx = rand() % moves.size();
     return moves[moveIdx];
@@ -186,7 +187,6 @@ Data ComputerPlayer::genL4(Board &board){
 }
 
 Data ComputerPlayer::generateMove(){
-    cout << "Made to generate move for the computer" << endl;
     if(level == 1) {
         return genL1(b);
     }

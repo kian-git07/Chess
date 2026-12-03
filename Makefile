@@ -1,4 +1,4 @@
-CXX=g++-13
+CXX=g++
 CXXFLAGS=--std=c++20 -Wall -O -g -MMD -Werror=vla # use -MMD to generate dependencies
 SOURCES=$(wildcard *.cc)  # list of all .cc files in the current directory
 OBJECTS=$(SOURCES:.cc=.o)  # .o files depend upon .cc files with same names

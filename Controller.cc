@@ -1,13 +1,14 @@
 #include <sstream>
 #include <iostream>
-#include <cstdlib>
 #include <memory>
+
+#include "Constants.h"
 #include "Controller.h"
 #include "Board.h"
 #include "Player.h"
-#include "terminal.h"
-#include "data.h"
-#include "history.h"
+#include "Terminal.h"
+#include "Data.h"
+#include "History.h"
 #include "InputOutput.h"
 
 using namespace std;
@@ -15,13 +16,26 @@ using namespace std;
 Controller::Controller(Board &b, ostream &out, istream &in) : b{b}, out{out}, in{in}
 {}
 
+Piece *findKing(const vector<vector<Tile>> board, string kingSym)
+{
+    for (int i = 0; i < int(board.size()); ++i)
+        for (int j = 0; j < int(board[i].size()); ++j)
+            {
+                const Piece *p = board.at(i).at(j).getPiece();
+                if (p == nullptr) continue;
+                if (p->Sym() == kingSym)
+                    return board.at(i).at(j).getPiece();
+            }
+    return nullptr;
+}
+
+
 void Controller::start(Player *p1, Player *p2)
 {
     Terminal t{out, in};
     History history;
 
     bool alternator = true;
-    //bool gameFinished = false;
 
     string command = "";
     out << "The game has started!" << endl;
@@ -32,41 +46,41 @@ void Controller::start(Player *p1, Player *p2)
 
         if (gameOver(b, p1, p2))
         {
+            if (findKing(b.getBoard(), CONST::W_KING) == nullptr || findKing(b.getBoard(), CONST::B_KING) == nullptr)
+            {
+                t.showDraw();
+                t.showFinalScore();
+                b.setPieces();
+                continue;
+            }
             const string playerColor = alternator ? "White" : "Black";
-            cout << "Made past playerColor" << endl;
             t.showCheckmate(playerColor);
             t.showFinalScore();
-            //gameFinished = true;
             b.setPieces();
-            break;
+            continue;
         }
-        //cout << "Made past gameOver check" << endl;
         if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
         {
             t.showStalemate();
             t.showFinalScore();
             b.setPieces();
-            //gameFinished = true;
             continue;
         }
 
 
         if (!(in >> command)) break;
-
-        /*
-        if (gameFinished && (command == "m" || command == "resign"))
+        if (command == "draw")
         {
-            out << "The game has ended." << endl;
+            t.showDraw();
+            t.showFinalScore();
+            b.setPieces();
             continue;
         }
-        */
-
-        if (command == "resign")
+        else if (command == "resign")
         {
             t.showResignation(alternator ? "White" : "Black");
             t.showFinalScore();
             b.setPieces();
-            //gameFinished = true;
             continue;
         }
         else if (command == "quit") break;
@@ -105,12 +119,7 @@ void Controller::start(Player *p1, Player *p2)
 
         else if (command == "m")
         {
-            cout << "Read m command" << endl;
-
-            cout << "p1: " << p1 << endl;
-            cout << "p2: " << p2 << endl;
             Data move = alternator ? p1->generateMove() : p2->generateMove();
-            //cout << "Move: " << move.getFrom() << move.getTo() << endl;
             b.move(move); // Make the move on the board
 
             const string playerColor = alternator ? "White" : "Black";
@@ -118,31 +127,24 @@ void Controller::start(Player *p1, Player *p2)
 
             if (alternator ? p2->IsCheck(b, CONST::BLACK) : p1->IsCheck(b, CONST::WHITE))
             {
-                //cout << "made into check functions" << endl;
                 t.showCheck(alternator ? "Black" : "White");
-                //cout << "Made past show check" << endl;
             }
-            //cout << "Made past check check" << endl;
 
             if (gameOver(b, p1, p2))
             {
                 t.showCheckmate(playerColor);
                 t.showFinalScore();
-                //gameFinished = true;
                 b.setPieces();
-                break;
+                continue;
             }
-            //cout << "Made past gameOver check" << endl;
             if (stalemate(b, alternator ? CONST::BLACK : CONST::WHITE))
             {
                 t.showStalemate();
                 t.showFinalScore();
                 b.setPieces();
-                //gameFinished = true;
                 continue;
             }
 
-            //cout << "Made past Stalemate check" << endl;
             alternator = !alternator;
         }
 
@@ -154,20 +156,25 @@ void Controller::start(Player *p1, Player *p2)
             string move;
             string color;
             auto &board = b.getBoard();
+
             while (true)
             {
                 out << "What piece do you want to place: ";
                 in >> type;
+
                 if (type == "exit")
                 {
                     out << "Exiting piece setter" << endl;
                     break;
                 }
+
                 out << "Enter coordinate to place piece: ";
                 in >> move;
                 if (move == "exit")
                     break;
+
                 Coord coord = Coord::compCoord(move);
+                delete board.at(coord.getX()).at(coord.getY()).getPiece();
                 if (type == CONST::B_BISHOP)
                     board.at(coord.getX()).at(coord.getY()).setPiece(new Bishop{CONST::BLACK});
                 else if (type == CONST::B_KNIGHT)
@@ -217,19 +224,6 @@ bool Controller::stalemate(Board &b, string color)
     return true;
 }
 
-Piece *findKing(const vector<vector<Tile>> board, string kingSym)
-{
-    for (int i = 0; i < int(board.size()); ++i)
-        for (int j = 0; j < int(board[i].size()); ++j)
-            {
-                const Piece *p = board.at(i).at(j).getPiece();
-                if (p == nullptr) continue;
-                if (p->Sym() == kingSym)
-                    return board.at(i).at(j).getPiece();
-            }
-    return nullptr;
-}
-
 bool Controller::gameOver(Board &board, Player *p1, Player *p2) const
 {
     auto &b = board.getBoard();
@@ -238,17 +232,12 @@ bool Controller::gameOver(Board &board, Player *p1, Player *p2) const
 
     if (whiteKing == nullptr || blackKing == nullptr)
     {
-        throw "The king was not found";
+        return true;
     }
 
     if (whiteKing->generateValidMoves(whiteKing, b).empty() && p1->IsCheck(board, CONST::WHITE))
         return true;
-    if (blackKing->generateValidMoves(blackKing, b).empty() && p1->IsCheck(board, CONST::BLACK))
+    if (blackKing->generateValidMoves(blackKing, b).empty() && p2->IsCheck(board, CONST::BLACK))
         return true;
     return false;
-}
-
-void Controller::setUp()
-{
-
 }

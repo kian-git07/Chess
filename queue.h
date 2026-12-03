@@ -1,7 +1,7 @@
 #ifndef QUEUE_H
 #define QUEUE_H
 
-#include "data.h"
+#include "Data.h"
 
 class Queue {
 

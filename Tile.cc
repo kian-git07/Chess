@@ -1,7 +1,7 @@
+#include <string>
+
 #include "Piece.h"
 #include "Tile.h"
-#include <string>
-#include <iostream>
 
 Tile::Tile(string color, string name, Piece *piece) : color{color}, name{name}, piece {piece}
 {}

@@ -1,25 +1,19 @@
-#include "Piece.h"
-#include "Board.h"
-#include "Constants.h"
 #include <vector>
 #include <iostream>
 #include <sstream>
 #include <memory>
 
+#include "Piece.h"
+#include "Board.h"
+#include "Data.h"
+#include "Queue.h"
+#include "Constants.h"
+
 using namespace std;
 
 string Board::computeColor(int x, int y) { return ((x + y) % 2 == 0) ? CONST::WHITE : CONST::BLACK; }
-string Board::computeName(int x, int y) 
-{
-    if (x < 0 || y < 0 || x > xsize || y > ysize)
-    {
-        cerr << "There is an error with the name computations" << endl;
-        throw;
-    }
-    ostringstream os;
-    os << char('H' - x) << y + 1;
-    return os.str();
-}
+
+Board::~Board() { setEmpty(); }
 
 void Board::setPieces()
 {
@@ -68,7 +62,7 @@ Board::Board(int xsize, int ysize) : xsize{xsize}, ysize{ysize}
     {
         board.push_back(vector<Tile>());
         for (int j = 0; j < ysize; ++j)
-            board.at(i).push_back(Tile(computeColor(i, j), computeName(i, j), nullptr));
+            board.at(i).push_back(Tile(computeColor(i, j), Coord::compName(i, j), nullptr));
     }
     setPieces();
 }
@@ -107,8 +101,7 @@ string Board::print() const
             string tileColor = board[xIndex][yIndex].getColor();
 
             os << box;
-            //os << (p == nullptr ? " " : p->Sym());
-            os << (p == nullptr ?  (tileColor == CONST::WHITE ? "@" : " ") : p->Sym());
+            os << (p == nullptr ?  (tileColor == CONST::WHITE ? CONST::BLACK_TILE : CONST::WHITE_TILE) : p->Sym());
             os << " ";
             ++xIndex;
         }
@@ -130,7 +123,7 @@ vector<vector<Tile>> &Board::getBoard() { return board; }
 int Board::getXsize() const { return xsize; }
 int Board::getYsize() const { return ysize; }
 
-ostream &operator<<(ostream &out, const Board b) 
+ostream &operator<<(ostream &out, const Board &b) 
 {
     out << b.print();
     return out;
@@ -143,8 +136,6 @@ void Board::move(const Data pos)
 
     Piece *fromPiece = board.at(from.getX()).at(from.getY()).getPiece();
     Piece *toPiece = board.at(to.getX()).at(to.getY()).getPiece();
-    cout << "Form : " << fromPiece << endl;
-    cout << "To : " << toPiece << endl;
 
     board.at(from.getX()).at(from.getY()).setPiece(nullptr); // Set from tile piece position to nullptr
     board.at(to.getX()).at(to.getY()).setPiece(nullptr);

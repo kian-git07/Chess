@@ -1,9 +1,12 @@
-#include "InputOutput.h"
-
 #include <fstream>
 #include <sstream>
+#include <iostream>
+
+#include "InputOutput.h"
 
 using namespace std;
+
+InputOutput::InputOutput(ostream &out, istream &in) : out{out}, in{in} {}
 
 InputOutput::~InputOutput() {
 }
@@ -16,14 +19,14 @@ Coord InputOutput::parseSquare(const string &square) {
         square[1] < '1' || 
         square[1] > '8') {
             
-            throw "Invalid chess square";
+            cerr << "Invalid chess square";
         }
     return Coord{square[0] - 'a', '8' - square[1]};
 }
 
 Queue InputOutput::readMoves(const string &fileName) {
     ifstream file{fileName};
-    if (!file) throw "Cannot open saved moves";
+    if (!file) cerr << "Cannot open saved moves";
 
     Queue moves;
     string line;
@@ -35,7 +38,7 @@ Queue InputOutput::readMoves(const string &fileName) {
         string promotion;
         if (!(input >> command)) continue;
         if (command != "move" || !(input >> from >> to)) {
-            throw "Invalid move in saved file";
+            cerr << "Invalid move in saved file";
         }
         Coord fromSquare = parseSquare(from);
         Coord toSquare = parseSquare(to);
@@ -44,7 +47,7 @@ Queue InputOutput::readMoves(const string &fileName) {
             string extra;
 
             if (promotion.size() != 1 || (input >> extra)) {
-                throw "Invalid move in saved file";
+                cerr << "Invalid move in saved file";
             }
 
             moves.add(Data{fromSquare, toSquare, promotion[0]});
@@ -52,7 +55,7 @@ Queue InputOutput::readMoves(const string &fileName) {
         } else moves.add(Data{fromSquare, toSquare});
     }
 
-    if (file.bad()) throw "Cannot read saved moves";
+    if (file.bad()) cerr << "Cannot read saved moves";
 
     return moves;
 }

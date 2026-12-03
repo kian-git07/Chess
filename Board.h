@@ -1,8 +1,9 @@
 #ifndef BOARD_H
 #define BOARD_H
-#include "Tile.h"
+
 #include <vector>
-#include "Queue.h"
+
+#include "Tile.h"
 #include "Coord.h"
 
 class Board {
@@ -11,26 +12,32 @@ class Board {
     int xsize;
     int ysize;
 
+    // Computes the color given an index
     string computeColor(int x, int y);
-    string computeName(int x, int y);
 
     public:
-    explicit Board(int xsize = 8, int ysize = 8);
+        explicit Board(int xsize = 8, int ysize = 8);
+        ~Board();
 
-    void setPieces();
-    void setEmpty();
+        // Sets all the pieces in their standard positions
+        void setPieces();
+        // Sets an empty board;
+        void setEmpty();
 
-    void move(const Data pos);
+        // Makes a move based on pos
+        void move(const Data pos);
 
-    // Prints the given board
-    string print() const;
-    // Returns the board
-    vector<vector<Tile>> &getBoard();
-    int getXsize() const;
-    int getYsize() const;
+        // Prints the given board
+        string print() const;
+
+        // Returns the board
+        vector<vector<Tile>> &getBoard();
+
+        int getXsize() const;
+        int getYsize() const;
 };
 
-std::ostream &operator<<(std::ostream &out, const Board b);
+std::ostream &operator<<(std::ostream &out, const Board &b);
 //std::istream &operator>>(std::istream &in, Board &b);
 
 #endif

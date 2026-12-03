@@ -1,14 +1,12 @@
 #ifndef PLAYER_H
 #define PLAYER_H
-#include <iostream>
+
 #include <string>
-#include <map>
-#include "Queue.h"
+
 #include "Coord.h"
-#include "data.h"
+#include "Data.h"
 #include "Board.h"
-#include "Constants.h"
-#include "terminal.h"
+#include "Terminal.h"
 
 using namespace std;
 
@@ -17,6 +15,7 @@ class Player{
         virtual Data generateMove() = 0;
         // checks if the king of the specified color is under check
         bool IsCheck(Board &board, const string &color, const Data *move = nullptr);
+        virtual ~Player() = default;
 };
 
 class HumanPlayer : public Player {
@@ -24,7 +23,9 @@ class HumanPlayer : public Player {
     string color;
     Terminal t;
     Board &b;
-    vector<vector<Tile>> board;
+    vector<vector<Tile>> &board;
+    
+    // Returns a vector of all the moves the player can make
     vector<Data> generateValidMoves() const;
     //map<Piece *, vector<Coord>> list;
 
@@ -32,11 +33,14 @@ class HumanPlayer : public Player {
 
     public:
         HumanPlayer(string color, Terminal &t, Board &b);
+        // Gets a move from the player
         virtual Data generateMove();
+
         string getName();
         void setName(string name);
         string getColor();
         void setColor(string color);
+        //~HumanPlayer() = default;
 };
 
 class ComputerPlayer : public Player{
@@ -66,7 +70,7 @@ class ComputerPlayer : public Player{
         Data genL2(Board &board);
         Data genL3(Board &board);
         Data genL4(Board &board);
-        ~ComputerPlayer() = default;
+        //~ComputerPlayer() = default;
 };
 
 #endif

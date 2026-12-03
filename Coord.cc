@@ -1,6 +1,7 @@
-#include "Coord.h"
 #include <iostream>
 #include <sstream>
+
+#include "Coord.h"
 
 using namespace std;
 
@@ -42,7 +43,6 @@ string Coord::compName(Coord c) { return compName(c.getX(), c.getY()); }
 
 Coord Coord::compCoord(string move)
 {
-    //cout << "x: " << move[0] << " y: " << move[1] << endl;
     int x = move[0] - 'A';
     int y = 7 - (move[1] - '1');
 

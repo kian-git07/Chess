@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "queue.h"
+#include "Queue.h"
 
 using namespace std;
 
